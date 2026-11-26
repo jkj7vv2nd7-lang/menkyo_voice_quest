@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>メンキョ・ボイスクエスト | 普通・二種・原付×多言語×指導員連携</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .pulse-ring {
+      animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="car-front" class="w-5 h-5"></i>
+        </div>
+        <div class="truncate">
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 truncate" data-i18n="appTitle">メンキョ・ボイスクエスト</h1>
+          <p class="text-[11px] text-slate-500 font-medium hidden sm:block" data-i18n="appSubtitle">普通・二種・原付 36問網羅｜2025-2026最新法改正・教習所連携</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Language Switcher -->
+        <select id="lang-select" class="text-xs font-bold bg-slate-100 border border-slate-200 rounded-lg px-2 py-1.5 text-slate-700 cursor-pointer" title="言語切替 / Language">
+          <option value="ja">🇯🇵 日本語</option>
+          <option value="en">🇺🇸 English</option>
+          <option value="vi">🇻🇳 Tiếng Việt</option>
+        </select>
+
+        <!-- Streak Badge -->
+        <div class="flex items-center gap-1 bg-amber-50 border border-amber-200 text-amber-800 px-2.5 py-1 rounded-full text-xs font-bold" title="連続学習ストリーク">
+          <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-500 fill-amber-500"></i>
+          <span id="header-streak">1日</span>
+        </div>
+
+        <!-- Pass Probability Pill -->
+        <div id="header-pass-pill" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border bg-rose-50 border-rose-200 text-rose-700" title="AI合格予測確率">
+          <span class="w-2 h-2 rounded-full bg-rose-500" id="header-pass-dot"></span>
+          <span><span data-i18n="passRateLabel">合格率</span> <span id="header-pass-rate">52</span>%</span>
+        </div>
+
+        <!-- Global Voice Toggle -->
+        <button id="btn-global-tts" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition" title="音声自動読み上げ切替">
+          <i data-lucide="volume-2" class="w-4 h-4 text-indigo-600" id="icon-global-tts"></i>
+          <span class="hidden md:inline" id="label-global-tts">音声ON</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-5xl mx-auto px-4 flex gap-1 overflow-x-auto no-scrollbar border-t border-slate-100">
+      <button data-tab="home" class="nav-tab flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-indigo-600 text-indigo-600 whitespace-nowrap">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i> <span data-i18n="tabHome">ホーム</span>
+      </button>
+      <button data-tab="quiz" class="nav-tab flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
+        <i data-lucide="mic" class="w-4 h-4"></i> <span data-i18n="tabQuiz">音声○×クイズ (36問)</span>
+      </button>
+      <button data-tab="hazard" class="nav-tab flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
+        <i data-lucide="alert-triangle" class="w-4 h-4"></i> <span data-i18n="tabHazard">危険予測シミュレーター</span>
+      </button>
+      <button data-tab="analytics" class="nav-tab flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
+        <i data-lucide="bar-chart-3" class="w-4 h-4"></i> <span data-i18n="tabAnalytics">分析・2026法改正</span>
+      </button>
+      <button data-tab="instructor" class="nav-tab flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
+        <i data-lucide="building-2" class="w-4 h-4"></i> <span data-i18n="tabInstructor">指導員ダッシュボード</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 transition-opacity">
+    <i data-lucide="info" class="w-4 h-4 text-indigo-400"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+    <!-- ==================== TAB 1: HOME ==================== -->
+    <section id="tab-home" class="space-y-6">
+      <!-- Hero Status Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Pass Probability Card -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400" data-i18n="passMeterTitle">合格予測メーター</span>
+              <span id="home-traffic-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">要対策 (赤信号)</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span id="home-pass-rate" class="text-4xl font-black text-slate-900">52</span>
+              <span class="text-lg font-bold text-slate-500">%</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1" data-i18n="passCriteriaNote">合格基準：普通・二種 90点以上 / 原付 45点以上</p>
+          </div>
+          <div class="mt-4">
+            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+              <div id="home-pass-bar" class="h-full bg-rose-500 transition-all duration-500" style="width: 52%"></div>
+            </div>
+            <div class="flex justify-between text-[10px] font-semibold text-slate-400 mt-1">
+              <span>赤: 〜64%</span>
+              <span>黄: 65〜89%</span>
+              <span>緑: 90%〜合格圏</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily 1-Min Quest Card -->
+        <div class="bg-gradient-to-br from-indigo-600 to-violet-700 rounded-2xl p-5 text-white shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-200" data-i18n="dailyMissionBadge">今日の1分ミッション</span>
+              <span id="daily-quest-status" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/20 text-white">0 / 3</span>
+            </div>
+            <h2 class="text-lg font-extrabold leading-snug" data-i18n="dailyMissionTitle">耳で聴く「2026法改正」3問クエスト</h2>
+            <p class="text-xs text-indigo-100 mt-1.5" data-i18n="dailyMissionDesc">通学・通勤中に音声で3問答えるだけで連続記録＆EV走行距離がアップ！</p>
+          </div>
+          <button id="btn-start-daily" class="mt-4 w-full bg-white text-indigo-700 hover:bg-indigo-50 font-bold text-sm py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition shadow-sm">
+            <i data-lucide="headphones" class="w-4 h-4"></i> <span data-i18n="btnStartDaily">音声クエストを始める</span>
+          </button>
+        </div>
+
+        <!-- EV Virtual Drive Progress Card -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400" data-i18n="evDriveTitle">バーチャルEVドライブ</span>
+              <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                <span id="home-xp">30</span> XP
+              </span>
+            </div>
+            <div class="flex items-baseline gap-1.5">
+              <span id="home-km" class="text-3xl font-black text-slate-900">12.5</span>
+              <span class="text-sm font-bold text-slate-500">/ 100 km</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1" data-i18n="evDriveDesc">1問正解ごとに +2.5km 走行！</p>
+          </div>
+          <div class="mt-4">
+            <div class="relative w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+              <div id="home-km-bar" class="h-full bg-emerald-500 transition-all duration-500" style="width: 12.5%"></div>
+            </div>
+            <div class="flex justify-between text-[11px] font-medium text-slate-500 mt-1.5">
+              <span data-i18n="evStart">現在地：教習所前</span>
+              <span data-i18n="evGoal">目標：免許センター</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Mode Launchers -->
+      <div>
+        <h3 class="text-sm font-extrabold text-slate-800 mb-3 flex items-center gap-2">
+          <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i> <span data-i18n="chooseModeTitle">免許種別・学習モードを選ぶ</span>
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <button data-launch="regular" class="launcher-btn text-left bg-white hover:border-indigo-400 border border-slate-200 rounded-xl p-4 transition shadow-sm group">
+            <div class="w-9 h-9 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center mb-3 group-hover:bg-indigo-600 group-hover:text-white transition">
+              <i data-lucide="car" class="w-5 h-5"></i>
+            </div>
+            <div class="font-bold text-sm text-slate-900">普通自動車（仮免・本免）</div>
+            <div class="text-xs text-slate-500 mt-1">ひっかけ頻出・標識・停止距離など厳選10問</div>
+          </button>
+
+          <button data-launch="class2" class="launcher-btn text-left bg-white hover:border-purple-400 border border-slate-200 rounded-xl p-4 transition shadow-sm group">
+            <div class="w-9 h-9 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center mb-3 group-hover:bg-purple-600 group-hover:text-white transition">
+              <i data-lucide="bus" class="w-5 h-5"></i>
+            </div>
+            <div class="font-bold text-sm text-slate-900">第二種免許（バス・タクシー）</div>
+            <div class="text-xs text-slate-500 mt-1">旅客の安全・回送板・停留所・乗車拒否など10問</div>
+          </button>
+
+          <button data-launch="moped" class="launcher-btn text-left bg-white hover:border-cyan-400 border border-slate-200 rounded-xl p-4 transition shadow-sm group">
+            <div class="w-9 h-9 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center mb-3 group-hover:bg-cyan-600 group-hover:text-white transition">
+              <i data-lucide="bike" class="w-5 h-5"></i>
+            </div>
+            <div class="font-bold text-sm text-slate-900">原付免許（50cc・二段階右折）</div>
+            <div class="text-xs text-slate-500 mt-1">最高速度30km/h・二段階右折・積載制限など10問</div>
+          </button>
+
+          <button data-launch="law2026" class="launcher-btn text-left bg-white hover:border-rose-400 border border-slate-200 rounded-xl p-4 transition shadow-sm group">
+            <div class="w-9 h-9 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center mb-3 group-hover:bg-rose-600 group-hover:text-white transition">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <div class="font-bold text-sm text-slate-900">2025-2026 最新法改正</div>
+            <div class="text-xs text-slate-500 mt-1">生活道路30km/h・自転車青切符・マイナ免許証 (6問)</div>
+          </button>
+
+          <button data-launch="hazard" class="launcher-btn text-left bg-white hover:border-amber-400 border border-slate-200 rounded-xl p-4 transition shadow-sm group">
+            <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center mb-3 group-hover:bg-amber-600 group-hover:text-white transition">
+              <i data-lucide="eye" class="w-5 h-5"></i>
+            </div>
+            <div class="font-bold text-sm text-slate-900">英国式×本免 危険予測</div>
+            <div class="text-xs text-slate-500 mt-1">動く街並みから危険をタップ＆3問セット攻略</div>
+          </button>
+
+          <button data-launch="challenge" class="launcher-btn text-left bg-white hover:border-emerald-400 border border-slate-200 rounded-xl p-4 transition shadow-sm group">
+            <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3 group-hover:bg-emerald-600 group-hover:text-white transition">
+              <i data-lucide="bookmark-check" class="w-5 h-5"></i>
+            </div>
+            <div class="font-bold text-sm text-slate-900">苦手バンク (Challenge)</div>
+            <div class="text-xs text-slate-500 mt-1">間違えた問題を自動保存して集中復習 (<span id="home-challenge-count">0</span>問)</div>
+          </button>
+        </div>
+        <button data-launch="instructor" class="launcher-btn mt-3 w-full text-left bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-xl p-4 transition shadow-sm flex items-center justify-between gap-4 hover:opacity-95">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+              <i data-lucide="building-2" class="w-5 h-5 text-emerald-400"></i>
+            </div>
+            <div>
+              <div class="font-bold text-sm">教習所・合宿免許 B2B2C連携（指導員ダッシュボード）</div>
+              <div class="text-xs text-slate-300 mt-0.5">正答率・苦手分野・危険予測スコアを指導員とリアルタイム共有</div>
+            </div>
+          </div>
+          <span class="text-xs font-bold bg-emerald-500 text-white px-3 py-1.5 rounded-lg shrink-0">開く →</span>
+        </button>
+      </div>
+
+      <!-- Exam Structure Reference (All 4 License Types) -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+        <h3 class="text-sm font-extrabold text-slate-800 mb-3 flex items-center gap-2">
+          <i data-lucide="clipboard-list" class="w-4 h-4 text-indigo-600"></i> 最新の運転免許 学科試験ルール一覧（普通・二種・原付）
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="font-bold text-slate-900 text-sm mb-1">普通 仮免許 学科試験</div>
+            <ul class="space-y-1 text-slate-600">
+              <li>・出題数：<strong>50問</strong>（○×式・1問2点）</li>
+              <li>・試験時間：<strong>30分</strong> ／ 合格基準：<strong>90点以上</strong></li>
+              <li>・受験資格：2026年4月より<strong>17歳6か月</strong>から取得可能</li>
+            </ul>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="font-bold text-slate-900 text-sm mb-1">普通 本免許 学科試験</div>
+            <ul class="space-y-1 text-slate-600">
+              <li>・出題数：<strong>文章90問（各1点）＋ イラスト5問（各2点）</strong></li>
+              <li>・試験時間：<strong>50分</strong> ／ 合格基準：<strong>90点以上</strong></li>
+              <li>・注意：イラスト問題は小問3つ<strong>全問正解で2点</strong></li>
+            </ul>
+          </div>
+          <div class="p-3.5 rounded-xl bg-purple-50/50 border border-purple-100">
+            <div class="font-bold text-purple-900 text-sm mb-1">第二種免許 学科試験（バス・タクシー）</div>
+            <ul class="space-y-1 text-slate-700">
+              <li>・出題数：<strong>文章90問（各1点）＋ イラスト5問（各2点）</strong></li>
+              <li>・試験時間：<strong>50分</strong> ／ 合格基準：<strong>90点以上</strong></li>
+              <li>・特徴：旅客運送の安全義務・停留所・回送板など専門問題が出題</li>
+            </ul>
+          </div>
+          <div class="p-3.5 rounded-xl bg-cyan-50/50 border border-cyan-100">
+            <div class="font-bold text-cyan-900 text-sm mb-1">原付免許 学科試験</div>
+            <ul class="space-y-1 text-slate-700">
+              <li>・出題数：<strong>48問</strong>（文章46問×1点＋イラスト2問×2点＝50点満点）</li>
+              <li>・試験時間：<strong>30分</strong> ／ 合格基準：<strong>45点以上（90%以上）</strong></li>
+              <li>・注意：失点が6点に達すると不合格。合格後に原付講習が必要</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: VOICE QUIZ ==================== -->
+    <section id="tab-quiz" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-1.5" id="quiz-category-pills">
+          <button data-cat="all" class="cat-pill px-3 py-1.5 rounded-full text-xs font-bold bg-indigo-600 text-white">すべて (36)</button>
+          <button data-cat="law2026" class="cat-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">2025-2026法改正 (6)</button>
+          <button data-cat="regular" class="cat-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">普通免許 (10)</button>
+          <button data-cat="class2" class="cat-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">二種免許 (10)</button>
+          <button data-cat="moped" class="cat-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">原付免許 (10)</button>
+          <button data-cat="challenge" class="cat-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">苦手 (<span id="tab-challenge-count">0</span>)</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label class="text-xs font-semibold text-slate-500" data-i18n="ttsRateLabel">読上速度</label>
+          <select id="tts-rate" class="text-xs font-bold bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 text-slate-700">
+            <option value="1.0">1.0x</option>
+            <option value="1.25" selected>1.25x</option>
+            <option value="1.5">1.5x</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200 shadow-sm space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="q-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">2026法改正</span>
+            <span id="q-progress" class="text-xs font-bold text-slate-400">1 / 36</span>
+          </div>
+          <button id="btn-read-question" class="flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 px-3 py-1.5 rounded-lg transition">
+            <i data-lucide="volume-2" class="w-4 h-4"></i> <span data-i18n="btnReadQ">問題を読み上げ</span>
+          </button>
+        </div>
+
+        <p id="q-text" class="text-base sm:text-xl font-bold text-slate-900 leading-relaxed min-h-[4rem]">
+          問題文を読み込んでいます...
+        </p>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button id="btn-voice-mic" class="w-12 h-12 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shrink-0 transition shadow-md">
+              <i data-lucide="mic" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <div class="text-xs font-bold text-slate-800" id="voice-status-title">音声で回答する（「マル」または「バツ」）</div>
+              <div class="text-[11px] text-slate-500" id="voice-status-sub">マイクボタンを押して発話。英語(True/False)・ベトナム語(Đúng/Sai)にも対応。</div>
+            </div>
+          </div>
+          <div id="voice-transcript-box" class="text-xs font-mono bg-white border border-slate-200 px-3 py-1.5 rounded-lg text-slate-600 hidden sm:block min-w-[140px] text-center">
+            待機中...
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <button id="btn-ans-true" class="py-4 rounded-2xl border-2 border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 font-black text-2xl text-emerald-600 flex flex-col items-center justify-center gap-1 transition">
+            <span>○</span>
+            <span class="text-xs font-bold text-slate-600" data-i18n="btnTrueLabel">正しい (マル / True)</span>
+          </button>
+          <button id="btn-ans-false" class="py-4 rounded-2xl border-2 border-slate-200 hover:border-rose-500 hover:bg-rose-50 font-black text-2xl text-rose-600 flex flex-col items-center justify-center gap-1 transition">
+            <span>×</span>
+            <span class="text-xs font-bold text-slate-600" data-i18n="btnFalseLabel">誤り (バツ / False)</span>
+          </button>
+        </div>
+
+        <div id="q-feedback" class="hidden rounded-2xl p-4 sm:p-5 border space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span id="fb-icon" class="text-xl"></span>
+              <span id="fb-title" class="font-extrabold text-base"></span>
+            </div>
+            <button id="btn-read-explanation" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/80 border border-slate-200 text-slate-700 hover:bg-white flex items-center gap-1">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> <span data-i18n="btnReadExp">解説を聴く</span>
+            </button>
+          </div>
+          <p id="fb-explanation" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+          <div class="pt-1 flex justify-end">
+            <button id="btn-next-question" class="bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl flex items-center gap-1.5 transition">
+              <span data-i18n="btnNextQ">次の問題へ</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: HAZARD SIMULATOR ==================== -->
+    <section id="tab-hazard" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-500"></i>
+              インタラクティブ危険予測シミュレーター（本免2点問題）
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">英国式Hazard Perceptionと日本の本免イラスト問題を融合。再生中に危険箇所を3つタップしよう！</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button data-scenario="0" class="scenario-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">シーン1: 生活道路30km/h</button>
+            <button data-scenario="1" class="scenario-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">シーン2: 夕暮れ交差点</button>
+          </div>
+        </div>
+
+        <div class="relative rounded-xl overflow-hidden border border-slate-300 bg-slate-900">
+          <canvas id="hazard-canvas" width="800" height="360" class="w-full h-auto block cursor-crosshair"></canvas>
+          <div class="absolute top-3 left-3 bg-slate-900/80 backdrop-blur text-white px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-2">
+            <span id="hazard-speed-badge" class="text-emerald-400">制限 30 km/h</span>
+            <span>|</span>
+            <span>発見した危険: <span id="hazard-found-count" class="text-amber-400">0</span> / 3</span>
+          </div>
+          <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+            <button id="btn-hazard-play" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-lg flex items-center gap-1.5 shadow">
+              <i data-lucide="play" class="w-4 h-4"></i> <span id="hazard-play-label">再生 / 一時停止</span>
+            </button>
+            <button id="btn-hazard-reset" class="bg-white/90 hover:bg-white text-slate-800 text-xs font-bold px-3 py-2 rounded-lg shadow">
+              リセット
+            </button>
+          </div>
+        </div>
+
+        <div id="hazard-hints" class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+          <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-500" id="hz-slot-0">危険ポイント①：未発見（画面をタップ）</div>
+          <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-500" id="hz-slot-1">危険ポイント②：未発見（画面をタップ）</div>
+          <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-500" id="hz-slot-2">危険ポイント③：未発見（画面をタップ）</div>
+        </div>
+
+        <div class="border-t border-slate-200 pt-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-slate-800">本免試験形式：3問すべて正解で＋2点獲得！</h3>
+            <button id="btn-hazard-tts" class="text-xs font-bold text-indigo-600 flex items-center gap-1 hover:underline">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> 音声解説を聴く
+            </button>
+          </div>
+          <div id="hazard-questions-container" class="space-y-2.5"></div>
+          <div class="flex items-center justify-between pt-2">
+            <div id="hazard-grade-result" class="text-xs sm:text-sm font-bold"></div>
+            <button id="btn-grade-hazard" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition shadow-sm">
+              3問を採点する
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ANALYTICS & 2026 UPDATES ==================== -->
+    <section id="tab-analytics" class="hidden space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <h3 class="text-sm font-extrabold text-slate-800 mb-3">分野・免許種別 正答率チャート</h3>
+          <div class="relative h-64">
+            <canvas id="analytics-chart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-extrabold text-slate-800">苦手バンク (Challenge Bank)</h3>
+            <button id="btn-practice-challenge" class="text-xs font-bold text-indigo-600 hover:underline">苦手だけ解き直す →</button>
+          </div>
+          <div id="challenge-bank-list" class="flex-1 overflow-y-auto space-y-2 max-h-60 text-xs">
+            <p class="text-slate-400">まだ間違えた問題はありません。クイズに挑戦すると自動でここに蓄積されます。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+        <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+          <i data-lucide="book-open-check" class="w-4 h-4 text-rose-600"></i> 2025〜2026年 道路交通法 重要改正まとめ（試験頻出）
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-rose-50/60 border border-rose-200">
+            <div class="font-bold text-rose-900 mb-1">1. 生活道路の法定速度が30km/hに引下げ（2026年9月1日施行）</div>
+            <p class="text-slate-700 leading-relaxed">中央線などのない狭い「生活道路」における自動車の法定速度が、従来の60km/hから<strong>30km/h</strong>に引き下げられました。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200">
+            <div class="font-bold text-amber-900 mb-1">2. 自転車への「青切符」導入（2026年4月1日施行）</div>
+            <p class="text-slate-700 leading-relaxed">16歳以上の自転車運転者の交通違反に交通反則通告制度（青切符）が適用。ながらスマホ（保持）は反則金<strong>12,000円</strong>など。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-200">
+            <div class="font-bold text-indigo-900 mb-1">3. 仮免・本免の受験資格が17歳6か月に（2026年4月1日施行）</div>
+            <p class="text-slate-700 leading-relaxed">普通免許・準中型免許の仮免許取得および本免学科試験が、18歳の誕生日の6か月前（<strong>17歳6か月</strong>）から可能に。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200">
+            <div class="font-bold text-emerald-900 mb-1">4. マイナ免許証の運用開始（2025年3月24日〜）</div>
+            <p class="text-slate-700 leading-relaxed">運転免許証とマイナンバーカードの一体化（選択制）。従来の免許証、マイナ免許証のみ、2枚持ちの3パターンから選択できます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: INSTRUCTOR DASHBOARD (B2B2C) ==================== -->
+    <section id="tab-instructor" class="hidden space-y-6">
+      <!-- Top Banner: Student Sync & School Distribution -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Student -> Instructor Share Panel -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="send" class="w-4 h-4 text-indigo-600"></i> 教習生：学習データを指導員へ共有
+            </h2>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">生徒側操作</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+            <div>
+              <label class="block font-semibold text-slate-500 mb-1">教習所コード</label>
+              <input id="stu-school-code" type="text" value="NII-2026" class="w-full border border-slate-200 rounded-lg px-2.5 py-1.5 font-bold text-slate-800" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-500 mb-1">教習生番号</label>
+              <input id="stu-id-input" type="text" value="S-1099" class="w-full border border-slate-200 rounded-lg px-2.5 py-1.5 font-bold text-slate-800" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-500 mb-1">氏名</label>
+              <input id="stu-name-input" type="text" value="あなた (体験生)" class="w-full border border-slate-200 rounded-lg px-2.5 py-1.5 font-bold text-slate-800" />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button id="btn-sync-to-instructor" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition shadow-sm">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> 指導員画面へ即時同期
+            </button>
+            <button id="btn-copy-share-code" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold py-2 px-3 rounded-xl flex items-center gap-1.5 transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> 共有コードをコピー
+            </button>
+          </div>
+        </div>
+
+        <!-- Official School Distribution & Import Panel -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="building-2" class="w-4 h-4 text-emerald-600"></i> 指導員：入校生配布＆データ取込
+            </h2>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">教習所向け</span>
+          </div>
+          <div class="flex gap-2 text-xs">
+            <input id="import-share-code" type="text" placeholder="生徒から届いた共有コード (MVQ-...) を貼り付け" class="flex-1 border border-slate-200 rounded-lg px-3 py-1.5 text-slate-800" />
+            <button id="btn-import-share-code" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3.5 py-1.5 rounded-lg shrink-0 transition">
+              取込
+            </button>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-xs">
+            <div class="truncate">
+              <span class="font-bold text-slate-700">公式配布案内：</span>
+              <span class="text-slate-500">「入校コード <strong class="text-indigo-700">NII-2026</strong> で音声アプリを登録！」</span>
+            </div>
+            <button id="btn-copy-invite" class="bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold px-2.5 py-1 rounded-lg shrink-0">
+              案内文コピー
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instructor KPI Row -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="text-[11px] font-bold text-slate-400">管理中の教習生</div>
+          <div class="text-2xl font-black text-slate-900 mt-1" id="inst-kpi-total">5名</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="text-[11px] font-bold text-slate-400">平均 合格予測率</div>
+          <div class="text-2xl font-black text-indigo-600 mt-1" id="inst-kpi-avg">78%</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="text-[11px] font-bold text-slate-400">要フォロー (65%未満)</div>
+          <div class="text-2xl font-black text-rose-600 mt-1" id="inst-kpi-alert">2名</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="text-[11px] font-bold text-slate-400">合格圏 (90%以上)</div>
+          <div class="text-2xl font-black text-emerald-600 mt-1" id="inst-kpi-ready">2名</div>
+        </div>
+      </div>
+
+      <!-- Student Roster & Detail View -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Roster Table -->
+        <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-slate-900">教習生 学習状況一覧（クリックで詳細・補習指示）</h3>
+            <div class="flex gap-1.5 text-xs">
+              <button data-inst-filter="all" class="inst-filter-btn px-2.5 py-1 rounded-lg font-bold bg-slate-900 text-white">全員</button>
+              <button data-inst-filter="alert" class="inst-filter-btn px-2.5 py-1 rounded-lg font-semibold bg-rose-50 text-rose-700">要フォロー</button>
+              <button data-inst-filter="ready" class="inst-filter-btn px-2.5 py-1 rounded-lg font-semibold bg-emerald-50 text-emerald-700">合格圏</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-400">
+                  <th class="py-2 pr-2 font-bold">教習生</th>
+                  <th class="py-2 px-2 font-bold">種別</th>
+                  <th class="py-2 px-2 font-bold">合格予測</th>
+                  <th class="py-2 px-2 font-bold">危険予測</th>
+                  <th class="py-2 pl-2 font-bold">弱点分野</th>
+                </tr>
+              </thead>
+              <tbody id="inst-student-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Selected Student Detail & Remedial Action -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div id="inst-detail-panel" class="space-y-3">
+            <div class="text-xs font-bold text-slate-400">教習生カルテ</div>
+            <div class="text-base font-extrabold text-slate-900" id="det-name">生徒を選択してください</div>
+            <div class="text-xs text-slate-500" id="det-meta">一覧から教習生をクリックすると詳細が表示されます。</div>
+            <div id="det-bars" class="space-y-2 pt-2 text-xs"></div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-3 space-y-2">
+            <label class="block text-xs font-bold text-slate-700">指導員からの補習・アドバイス送信</label>
+            <textarea id="inst-advice-text" rows="2" class="w-full border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800" placeholder="例：生活道路30km/hと二段階右折の音声クイズを5問復習してから仮免を受けましょう。"></textarea>
+            <button id="btn-send-advice" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2.5 rounded-xl transition">
+              生徒アプリへ補習指示を送る
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== MULTILINGUAL UI STRINGS ====================
+    const UI_I18N = {
+      ja: {
+        appTitle: "メンキョ・ボイスクエスト",
+        appSubtitle: "普通・二種・原付 36問網羅｜2025-2026最新法改正・教習所連携",
+        passRateLabel: "合格率",
+        tabHome: "ホーム",
+        tabQuiz: "音声○×クイズ (36問)",
+        tabHazard: "危険予測シミュレーター",
+        tabAnalytics: "分析・2026法改正",
+        tabInstructor: "指導員ダッシュボード",
+        passMeterTitle: "合格予測メーター",
+        passCriteriaNote: "合格基準：普通・二種 90点以上 / 原付 45点以上",
+        dailyMissionBadge: "今日の1分ミッション",
+        dailyMissionTitle: "耳で聴く「2026法改正」3問クエスト",
+        dailyMissionDesc: "通学・通勤中に音声で3問答えるだけで連続記録＆EV走行距離がアップ！",
+        btnStartDaily: "音声クエストを始める",
+        evDriveTitle: "バーチャルEVドライブ",
+        evDriveDesc: "1問正解ごとに +2.5km 走行！",
+        evStart: "現在地：教習所前",
+        evGoal: "目標：免許センター",
+        chooseModeTitle: "免許種別・学習モードを選ぶ",
+        ttsRateLabel: "読上速度",
+        btnReadQ: "問題を読み上げ",
+        btnTrueLabel: "正しい (マル / True)",
+        btnFalseLabel: "誤り (バツ / False)",
+        btnReadExp: "解説を聴く",
+        btnNextQ: "次の問題へ"
+      },
+      en: {
+        appTitle: "Menkyo Voice Quest",
+        appSubtitle: "Regular, Class 2 & Moped (36 Qs) | 2025-2026 Laws & School Sync",
+        passRateLabel: "Pass Est.",
+        tabHome: "Home",
+        tabQuiz: "Voice Quiz (36)",
+        tabHazard: "Hazard Sim",
+        tabAnalytics: "Analytics & Laws",
+        tabInstructor: "Instructor Hub",
+        passMeterTitle: "Pass Probability Meter",
+        passCriteriaNote: "Passing Score: Regular/Class2 ≥90/100 | Moped ≥45/50",
+        dailyMissionBadge: "Daily 1-Min Mission",
+        dailyMissionTitle: "Audio Quest: 3 Qs on 2026 Traffic Laws",
+        dailyMissionDesc: "Answer 3 voice questions during your commute to keep your streak!",
+        btnStartDaily: "Start Voice Quest",
+        evDriveTitle: "Virtual EV Drive",
+        evDriveDesc: "+2.5 km per correct answer!",
+        evStart: "Start: Driving School",
+        evGoal: "Goal: License Center",
+        chooseModeTitle: "Select License Type & Mode",
+        ttsRateLabel: "Speech Speed",
+        btnReadQ: "Read Question",
+        btnTrueLabel: "True (Maru ○)",
+        btnFalseLabel: "False (Batsu ×)",
+        btnReadExp: "Listen Explanation",
+        btnNextQ: "Next Question"
+      },
+      vi: {
+        appTitle: "Menkyo Voice Quest",
+        appSubtitle: "Bằng thường, Hạng 2 & Xe máy 50cc (36 câu) | Liên kết trường lái",
+        passRateLabel: "Tỷ lệ đỗ",
+        tabHome: "Trang chủ",
+        tabQuiz: "Trắc nghiệm giọng nói (36)",
+        tabHazard: "Mô phỏng nguy hiểm",
+        tabAnalytics: "Phân tích & Luật 2026",
+        tabInstructor: "Bảng điều khiển GV",
+        passMeterTitle: "Thước đo tỷ lệ đỗ",
+        passCriteriaNote: "Điểm đỗ: Bằng thường/Hạng 2 ≥90/100 | Xe 50cc ≥45/50",
+        dailyMissionBadge: "Nhiệm vụ 1 phút mỗi ngày",
+        dailyMissionTitle: "Nghe & trả lời 3 câu Luật mới 2026",
+        dailyMissionDesc: "Trả lời 3 câu bằng giọng nói khi đi học/đi làm để giữ chuỗi ngày!",
+        btnStartDaily: "Bắt đầu nhiệm vụ giọng nói",
+        evDriveTitle: "Lái xe điện ảo (EV)",
+        evDriveDesc: "+2.5 km cho mỗi câu trả lời đúng!",
+        evStart: "Xuất phát: Trường lái",
+        evGoal: "Đích: Trung tâm sát hạch",
+        chooseModeTitle: "Chọn loại bằng & Chế độ học",
+        ttsRateLabel: "Tốc độ đọc",
+        btnReadQ: "Đọc câu hỏi",
+        btnTrueLabel: "Đúng (○)",
+        btnFalseLabel: "Sai (×)",
+        btnReadExp: "Nghe giải thích",
+        btnNextQ: "Câu tiếp theo"
+      }
+    };
+
+    // ==================== GROUNDED 36-QUESTION BANK (JA / EN / VI) ====================
+    const QUESTIONS = [
+      { id: "l1", category: "law2026", badge: "2026年9月改正", text: { ja: "2026年9月1日の改正道路交通法施行令により、中央線などのない狭い「生活道路」における普通自動車の法定速度は、時速30キロメートルに引き下げられた。", en: "From September 1, 2026, the statutory speed limit for regular cars on narrow residential roads without a center line was lowered to 30 km/h.", vi: "Từ ngày 1/9/2026, tốc độ tối đa theo luật định đối với ô tô thường trên đường dân sinh hẹp không có vạch phân chia làn đường đã giảm xuống còn 30 km/h." }, answer: true, explanation: { ja: "正解はマルです。令和8年（2026年）9月1日から、中央線などがない生活道路における自動車の法定速度は、従来の60km/hから30km/hに引き下げられました。", en: "True. Effective September 1, 2026, the statutory speed limit on residential roads without a center line dropped from 60 km/h to 30 km/h.", vi: "Đúng. Từ ngày 1/9/2026, tốc độ tối đa trên đường dân sinh không có vạch giữa đường đã giảm từ 60 km/h xuống 30 km/h." } },
+      { id: "l2", category: "law2026", badge: "2026年4月改正", text: { ja: "2026年4月から導入された自転車の交通反則通告制度（青切符）は、年齢を問わずすべての自転車運転者が対象であり、小学生が信号無視をした場合も反則金の対象となる。", en: "The bicycle traffic violation ticket system (Blue Ticket) introduced in April 2026 applies to all cyclists regardless of age, including elementary school students.", vi: "Chế độ vé phạt vi phạm giao thông (vé xanh) cho xe đạp từ tháng 4/2026 áp dụng cho mọi độ tuổi, kể cả học sinh tiểu học." }, answer: false, explanation: { ja: "正解はバツです。自転車の青切符制度の対象は「16歳以上」の自転車運転者です。なお、16歳以上が運転中に携帯電話を保持して使用する「ながらスマホ」は反則金12,000円です。", en: "False. The Blue Ticket system for bicycles applies to riders aged 16 and older. Using a handheld phone while cycling carries a 12,000 yen fine.", vi: "Sai. Chế độ vé xanh cho xe đạp chỉ áp dụng cho người từ 16 tuổi trở lên. Vừa đi xe đạp vừa cầm điện thoại bị phạt 12.000 yên." } },
+      { id: "l3", category: "law2026", badge: "2026年4月改正", text: { ja: "2026年4月1日の道路交通法改正により、普通自動車免許の仮免許取得および本免試験の受験資格年齢は「17歳6か月以上」に引き下げられた。", en: "From April 1, 2026, the minimum age to obtain a provisional license and take the regular driver's license exam was lowered to 17 years and 6 months.", vi: "Từ ngày 1/4/2026, độ tuổi đủ điều kiện thi bằng lái tạm thời (Karimen) và bằng chính thức (Honmen) ô tô thường đã hạ xuống 17 tuổi 6 tháng." }, answer: true, explanation: { ja: "正解はマルです。18歳の誕生日の6か月前から仮免許取得および本免学科試験の受験が可能になりました。", en: "True. Learners can now obtain a provisional license and take the final written exam starting 6 months before their 18th birthday.", vi: "Đúng. Người học có thể lấy bằng tạm thời và thi lý thuyết bằng chính thức từ trước sinh nhật 18 tuổi 6 tháng." } },
+      { id: "l4", category: "law2026", badge: "2025年3月改正", text: { ja: "2025年3月から開始された「マイナ免許証」は義務化されており、新規で運転免許を取得する人は従来の運転免許証を持つことはできない。", en: "The 'Myna Driver's License' (My Number Card integration) launched in March 2025 is mandatory, so new drivers cannot choose a traditional license card.", vi: "Thẻ 'Myna Menkyo' (tích hợp thẻ My Number) bắt đầu từ tháng 3/2025 là bắt buộc, người mới thi không thể chọn thẻ bằng lái truyền thống." }, answer: false, explanation: { ja: "正解はバツです。マイナ免許証は選択制です。「マイナ免許証のみ」「従来の運転免許証のみ」「2枚持ち」の3パターンから選べます。", en: "False. It is optional. Drivers can choose Myna License only, traditional license only, or holding both.", vi: "Sai. Đây là hình thức tự chọn: chỉ dùng Myna Menkyo, chỉ dùng bằng truyền thống, hoặc giữ cả hai." } },
+      { id: "l5", category: "law2026", badge: "特定小型原付", text: { ja: "最高速度20km/h以下の電動キックボードなど「特定小型原動機付自転車」は、16歳以上であれば運転免許がなくても公道を運転できるが、飲酒運転は禁止されている。", en: "Specified Small Motorized Bicycles (e-scooters up to 20 km/h) can be ridden without a license by anyone 16 or older, but drunk riding is strictly prohibited.", vi: "Xe đạp gắn máy loại nhỏ đặc biệt (xe trượt điện tối đa 20 km/h) người từ 16 tuổi trở lên có thể lái không cần bằng, nhưng nghiêm cấm lái khi say rượu." }, answer: true, explanation: { ja: "正解はマルです。特定小型原動機付自転車は16歳以上なら免許不要ですが、車両の仲間であり飲酒運転や信号無視は厳しく罰せられます。", en: "True. No license is needed for riders 16+, but traffic laws including drunk-driving bans strictly apply.", vi: "Đúng. Từ 16 tuổi không cần bằng lái, nhưng vẫn phải tuân thủ luật giao thông và bị phạt nặng nếu uống rượu bia." } },
+      { id: "l6", category: "law2026", badge: "高速最高速度", text: { ja: "2024年4月の改正により、高速自動車国道の本線車道における大型貨物自動車等の法定最高速度は、従来の時速80キロメートルから時速90キロメートルに引き上げられた。", en: "Under the April 2024 revision, the statutory maximum speed for large cargo trucks on expressway main lanes was raised from 80 km/h to 90 km/h.", vi: "Theo sửa đổi tháng 4/2024, tốc độ tối đa trên cao tốc đối với xe tải lớn đã tăng từ 80 km/h lên 90 km/h." }, answer: true, explanation: { ja: "正解はマルです。令和6年（2024年）4月1日から、大型貨物自動車等の高速自動車国道での最高速度が80km/hから90km/hに引き上げられました。", en: "True. Effective April 1, 2024, the expressway speed limit for large trucks increased from 80 km/h to 90 km/h.", vi: "Đúng. Từ ngày 1/4/2024, tốc độ tối đa trên cao tốc của xe tải lớn đã tăng lên 90 km/h." } },
+      { id: "r1", category: "regular", badge: "普通・ひっかけ", text: { ja: "警察官が交差点で手信号を行っているとき、対面する信号機が赤色であっても、警察官が進行の合図をしていればそのまま進行してよい。", en: "At an intersection, if a police officer gives a hand signal to proceed while the traffic light facing you is red, you may proceed.", vi: "Tại ngã tư, nếu cảnh sát giao thông ra hiệu lệnh cho phép đi dù đèn tín hiệu trước mặt đang màu đỏ, bạn vẫn được phép đi." }, answer: true, explanation: { ja: "正解はマルです。信号機の表示よりも、警察官や交通巡視員の手信号・指示が優先されます。", en: "True. Police officers' hand signals take priority over traffic lights.", vi: "Đúng. Hiệu lệnh của cảnh sát giao thông có hiệu lực ưu tiên hơn đèn tín hiệu." } },
+      { id: "r2", category: "regular", badge: "普通・ひっかけ", text: { ja: "交差点とその手前30メートル以内の場所では、優先道路を通行している場合であっても、他の車を追い越してはならない。", en: "Within an intersection and 30 meters before it, overtaking other vehicles is prohibited even when driving on a priority road.", vi: "Trong phạm vi ngã tư và trước ngã tư 30m, cấm vượt xe khác ngay cả khi đang đi trên đường ưu tiên." }, answer: false, explanation: { ja: "正解はバツです。交差点とその手前30m以内は原則追越し禁止ですが、「優先道路を通行しているとき」は例外として追越しが認められています。", en: "False. Overtaking within 30m of an intersection is prohibited, EXCEPT when driving on a priority road.", vi: "Sai. Nguyên tắc là cấm vượt trong phạm vi 30m trước ngã tư, nhưng ngoại lệ được phép vượt nếu đang đi trên đường ưu tiên." } },
+      { id: "r3", category: "regular", badge: "普通・路側帯", text: { ja: "道路の路側帯に「白い実線と破線」が引かれている歩行者用路側帯では、軽車両（自転車など）は通行できるが、自動車は駐停車してはならない。", en: "On a pedestrian roadside strip marked with one solid white line and one broken white line, bicycles may travel, while cars must not park or stop.", vi: "Trên lề đường dành cho người đi bộ có vạch trắng liền và vạch đứt, xe đạp được đi nhưng ô tô không được dừng đỗ." }, answer: false, explanation: { ja: "正解はバツです。白い実線と破線の2本線は「駐停車禁止路側帯」で自転車も通行できます。歩行者用路側帯は「白い実線2本」で、軽車両も通行禁止です。", en: "False. Solid + broken white lines indicate a No-Parking/No-Stopping strip (bicycles allowed). Two solid white lines indicate a Pedestrian-Only strip (bicycles prohibited).", vi: "Sai. Một vạch liền + một vạch đứt là lề cấm dừng đỗ (xe đạp được đi). Hai vạch liền mới là lề dành riêng cho người đi bộ (cấm cả xe đạp)." } },
+      { id: "r4", category: "regular", badge: "普通・停止距離", text: { ja: "自動車の停止距離とは、運転者が危険を感じてブレーキを踏み始めてから車が実際に停止するまでの距離（制動距離）のことをいう。", en: "Stopping distance refers only to the distance a car travels from when the brakes start working until it comes to a complete stop (braking distance).", vi: "Quãng đường dừng xe chỉ là khoảng cách từ lúc phanh bắt đầu có tác dụng cho đến khi xe dừng hẳn (quãng đường phanh)." }, answer: false, explanation: { ja: "正解はバツです。それは「制動距離」です。「停止距離」は「空走距離＋制動距離」の合計を指します。", en: "False. That describes braking distance. Stopping distance is reaction (thinking) distance plus braking distance.", vi: "Sai. Đó là quãng đường phanh. Quãng đường dừng xe bằng quãng đường phản ứng cộng với quãng đường phanh." } },
+      { id: "r5", category: "regular", badge: "普通・駐停車", text: { ja: "消火栓から5メートル以内の場所は駐車禁止であるが、運転者が乗っていてすぐに移動できる状態であれば停車することはできる。", en: "Parking is prohibited within 5 meters of a fire hydrant, but stopping is permitted if the driver remains ready to move immediately.", vi: "Cấm đỗ xe trong phạm vi 5m tính từ trụ cứu hỏa, nhưng được phép dừng xe nếu tài xế vẫn ngồi trên xe và sẵn sàng di chuyển ngay." }, answer: true, explanation: { ja: "正解はマルです。消火栓から5m以内は「駐車禁止」場所であり、「駐停車禁止」ではありません。したがって短時間の停車は可能です。", en: "True. Within 5m of a fire hydrant is a No-Parking zone, not a No-Stopping zone.", vi: "Đúng. Trong phạm vi 5m quanh trụ cứu hỏa là khu vực cấm đỗ xe, không phải cấm dừng xe." } },
+      { id: "r6", category: "regular", badge: "普通・踏切", text: { ja: "踏切を通過するときは、エンストを防ぐため踏切内でギアをニュートラルにして惰性で通過するとよい。", en: "When crossing a railroad track, it is best to shift into neutral inside the crossing and coast across to prevent stalling.", vi: "Khi đi qua đường sắt, nên về số N (mo) để xe trôi tự do nhằm tránh chết máy." }, answer: false, explanation: { ja: "正解はバツです。踏切内では変速操作（ギアチェンジ）をせず、発進時の低速ギアのまま一気に通過しなければなりません。", en: "False. Never shift gears inside a railroad crossing; cross smoothly in the same low gear.", vi: "Sai. Tuyệt đối không chuyển số khi đang ở trong đường sắt; phải giữ nguyên số thấp và đi qua dứt khoát." } },
+      { id: "r7", category: "regular", badge: "普通・合図", text: { ja: "自動車で右折や左折をするときは、その行為をしようとする地点から30メートル手前の地点に達したときに合図（ウインカー）を出さなければならない。", en: "When turning right or left in a car, you must signal at least 30 meters before the point where you intend to turn.", vi: "Khi rẽ phải hoặc rẽ trái bằng ô tô, phải bật xi-nhan trước điểm rẽ ít nhất 30 mét." }, answer: true, explanation: { ja: "正解はマルです。右左折や転回の合図は「その地点の30m手前」、進路変更の合図は「進路変更の3秒前」に行います。", en: "True. Signal 30m before turning or U-turning, and 3 seconds before changing lanes.", vi: "Đúng. Rẽ trái/phải/quay đầu bật xi-nhan trước 30m; chuyển làn bật xi-nhan trước 3 giây." } },
+      { id: "r8", category: "regular", badge: "普通・徐行", text: { ja: "上り坂の頂上付近やこう配の急な下り坂では、見通しが悪く危険なため徐行しなければならない。", en: "You must slow down (crawl speed) near the top of an uphill slope and on steep downhill slopes due to poor visibility and danger.", vi: "Phải giảm tốc độ đi chậm (Joko) tại gần đỉnh dốc lên và trên đoạn đường xuống dốc đứng." }, answer: true, explanation: { ja: "正解はマルです。上り坂の頂上付近とこう配の急な下り坂は法定の徐行場所です（※上り坂の途中ではなく「頂上付近」である点に注意）。", en: "True. Near the crest of an uphill slope and on steep downhill slopes are statutory slow-down zones.", vi: "Đúng. Gần đỉnh dốc lên và đường xuống dốc gắt là những nơi bắt buộc đi chậm theo luật." } },
+      { id: "r9", category: "regular", badge: "普通・安全地帯", text: { ja: "安全地帯のそばを通過するときは、安全地帯に歩行者がいるいないにかかわらず、常に徐行しなければならない。", en: "When passing a safety zone (tram island), you must always slow down regardless of whether pedestrians are present.", vi: "Khi đi qua khu vực đảo an toàn (Anzen-chitai), luôn phải giảm tốc độ đi chậm bất kể có người đi bộ hay không." }, answer: false, explanation: { ja: "正解はバツです。安全地帯のそばを通過するときに徐行が必要なのは「歩行者がいるとき」です。歩行者がいないときはそのままの速度で通過できます。", en: "False. You must slow down when passing a safety zone ONLY when pedestrians are present.", vi: "Sai. Chỉ bắt buộc đi chậm khi có người đi bộ đang ở trên đảo an toàn." } },
+      { id: "r10", category: "regular", badge: "普通・高速道路", text: { ja: "高速自動車国道の本線車道において、標識や標示で速度指定がない場合、普通乗用車の最低速度は時速50キロメートルである。", en: "On the main lanes of a national expressway without speed signs, the minimum speed for regular passenger cars is 50 km/h.", vi: "Trên làn đường chính của đường cao tốc quốc gia không có biển báo tốc độ, tốc độ tối thiểu của ô tô con là 50 km/h." }, answer: true, explanation: { ja: "正解はマルです。高速自動車国道の本線車道では最高速度100km/h（普通車）、最低速度50km/hです。", en: "True. Statutory expressway limits for regular passenger cars are 100 km/h max and 50 km/h min.", vi: "Đúng. Tốc độ tối đa là 100 km/h và tối thiểu là 50 km/h trên đường cao tốc." } },
+      { id: "c1", category: "class2", badge: "二種・旅客安全", text: { ja: "バスやタクシーが坂道で停車し、運転者が車を離れるときは、輪止めなどの停車措置を講じた場合であっても、乗客を降ろさなければならない。", en: "When a bus or taxi stops on a slope and the driver leaves the vehicle, passengers must disembark even if wheel chocks are placed.", vi: "Khi xe buýt hoặc taxi dừng trên dốc và tài xế rời khỏi xe, hành khách vẫn phải xuống xe ngay cả khi đã chèn bánh." }, answer: true, explanation: { ja: "正解はマルです。第二種免許では旅客の安全確保が最優先であり、坂道で運転者が離れる際は輪止め等に加えて乗客全員を降ろさなければなりません。", en: "True. Passenger safety comes first; all passengers must exit if the driver leaves a vehicle stopped on a slope.", vi: "Đúng. An toàn hành khách là trên hết; khi tài xế rời xe trên dốc phải cho toàn bộ hành khách xuống xe." } },
+      { id: "c2", category: "class2", badge: "二種・タクシー", text: { ja: "タクシーを運転中、車両通行帯が黄色の線で区画されていたが、道路の左端で客が手を上げていたので、安全を確かめて進路を変更して左端に寄った。", en: "While driving a taxi in a lane marked with a solid yellow line, you may change lanes to the left edge if a passenger hails you.", vi: "Khi lái taxi ở làn có vạch vàng liền, nếu thấy khách vẫy tay bên lề trái, có thể chuyển làn tấp vào đón khách." }, answer: false, explanation: { ja: "正解はバツです。黄色の実線で区画された車両通行帯では、乗客を乗せるためであっても進路変更は禁止されています。", en: "False. Changing lanes across a solid yellow line is prohibited, even to pick up a hailing passenger.", vi: "Sai. Cấm chuyển làn qua vạch vàng liền ngay cả khi có khách vẫy xe." } },
+      { id: "c3", category: "class2", badge: "二種・駐停車", text: { ja: "交差点の端から5メートル以内の場所であっても、タクシーが乗客を降ろすためだけの短時間であれば停車してもよい。", en: "Even within 5 meters of the edge of an intersection, a taxi may stop briefly just to drop off a passenger.", vi: "Dù trong phạm vi 5m tính từ mép ngã tư, taxi vẫn có thể dừng ngắn để trả khách." }, answer: false, explanation: { ja: "正解はバツです。交差点とその端から5m以内は「駐停車禁止場所」です。タクシーの乗降であっても停車は禁止されています。", en: "False. Within 5m of an intersection is a strict No-Stopping zone, even for passenger drop-off.", vi: "Sai. Trong phạm vi 5m từ mép ngã tư là khu vực cấm dừng đỗ hoàn toàn, không được dừng trả khách." } },
+      { id: "c4", category: "class2", badge: "二種・回送板", text: { ja: "タクシーの運転者は、食事や休憩などのため乗客を乗せることができないときは、「回送」の標識（回送板）を掲示しなければならない。", en: "A taxi driver who cannot take passengers due to a meal or break must display an 'Out of Service' (Kaiso) sign.", vi: "Tài xế taxi khi không thể đón khách do nghỉ ăn cơm hoặc giải lao phải treo biển 'Hồi tống / Không phục vụ' (Kaiso)." }, answer: true, explanation: { ja: "正解はマルです。食事や休憩等で旅客の運送ができない場合は、回送板を掲出して明確にしなければなりません。", en: "True. Displaying the Out of Service sign is required when unable to carry passengers.", vi: "Đúng. Phải treo biển Kaiso để hành khách biết xe đang tạm nghỉ." } },
+      { id: "c5", category: "class2", badge: "二種・乗車拒否", text: { ja: "路線バスの運転者は、自分一人で歩けないほど酔っている者を、ほかの旅客に迷惑をかけるおそれがあるとして乗車拒否することができる。", en: "A route bus driver may refuse boarding to someone so intoxicated they cannot walk alone, as they may disturb other passengers.", vi: "Tài xế xe buýt tuyến có thể từ chối chở người say rượu đến mức không tự đi nổi vì có nguy cơ gây phiền hà cho khách khác." }, answer: true, explanation: { ja: "正解はマルです。泥酔者や危険物携帯者など、他の乗客の安全・秩序を害するおそれがある場合は正当な理由として乗車拒否が可能です。", en: "True. Drivers have the right to refuse heavily intoxicated passengers who may endanger or disturb others.", vi: "Đúng. Có quyền từ chối chở người quá say xỉn có thể gây mất an toàn hoặc phiền hà cho hành khách khác." } },
+      { id: "c6", category: "class2", badge: "二種・乗降口", text: { ja: "旅客自動車の乗降口のドアは、非常のとき乗客が自由に開閉できるよう走行中はドアロックをしないほうがよい。", en: "Passenger vehicle doors should be kept unlocked while driving so passengers can open them freely in an emergency.", vi: "Cửa lên xuống của xe chở khách không nên khóa khi đang chạy để hành khách tự mở khi khẩn cấp." }, answer: false, explanation: { ja: "正解はバツです。走行中の不用意な開閉・転落事故を防ぐため、ドアロックや安全装置を確実に作動させる必要があります。", en: "False. Doors must be secured/locked while moving to prevent accidental opening or falls.", vi: "Sai. Phải khóa cửa khi xe đang chạy để tránh hành khách tự ý mở cửa gây tai nạn." } },
+      { id: "c7", category: "class2", badge: "二種・停留所", text: { ja: "バスの停留所の標示板から10メートル以内の場所は、そのバスの運行時間中であっても、乗客を降ろすためであれば他の車も停車できる。", en: "Within 10 meters of a bus stop sign, other vehicles may stop to drop off passengers even during bus operating hours.", vi: "Trong phạm vi 10m quanh biển dừng xe buýt, xe khác vẫn được dừng để trả khách ngay cả trong giờ xe buýt hoạt động." }, answer: false, explanation: { ja: "正解はバツです。停留所の標示柱から10m以内は「運行時間中」は駐停車禁止です。乗客の乗降であっても停車できません。", en: "False. Within 10m of a bus stop is a No-Stopping zone during operating hours.", vi: "Sai. Trong giờ hoạt động của xe buýt, phạm vi 10m quanh trạm dừng cấm dừng đỗ hoàn toàn." } },
+      { id: "c8", category: "class2", badge: "二種・路線バス優先", text: { ja: "路線バスが停留所から発進するため進路変更の合図を出したときは、後方の車は急ブレーキや急ハンドルを避けられる場合でも、その発進を妨げてはならない。", en: "When a route bus signals to pull out from a bus stop, vehicles behind must not hinder its departure unless avoiding sudden braking/steering is impossible.", vi: "Khi xe buýt tuyến bật xi-nhan rời bến, xe phía sau không được cản trở trừ trường hợp phải phanh gấp hoặc đánh lái gấp." }, answer: true, explanation: { ja: "正解はマルです。後方の車両は、安全に減速・停止できる限り、停留所から発進する路線バスの進路を譲らなければなりません。", en: "True. Following vehicles must yield to a route bus pulling out from a stop unless doing so forces dangerous sudden braking.", vi: "Đúng. Xe phía sau phải nhường đường cho xe buýt rời bến nếu có thể giảm tốc an toàn." } },
+      { id: "c9", category: "class2", badge: "二種・運行中断", text: { ja: "乗合バスやタクシーの運転者は、交通事故や故障のため運行を中断したときは、代車により運行を継続するか、旅客を出発地まで送り返すなどの適切な措置をとらなければならない。", en: "If a bus or taxi trip is interrupted by an accident or breakdown, the driver must arrange a substitute vehicle or return passengers to the departure point.", vi: "Nếu xe buýt hoặc taxi bị gián đoạn hành trình do tai nạn/hỏng xe, tài xế phải bố trí xe thay thế hoặc đưa khách quay lại điểm xuất phát." }, answer: true, explanation: { ja: "正解はマルです。旅客自動車運送事業者の運転者は、運行中断時に旅客の保護と適切な運送継続・送還措置をとる義務があります。", en: "True. Passenger transport drivers are obligated to protect passengers and arrange continuation or return.", vi: "Đúng. Tài xế kinh doanh vận tải hành khách có nghĩa vụ bảo vệ hành khách và bố trí phương án thay thế." } },
+      { id: "c10", category: "class2", badge: "二種・日常点検", text: { ja: "タクシーやバスなどの事業用自動車は、1日に1回、その運行の開始前に日常点検を行わなければならない。", en: "Commercial passenger vehicles such as taxis and buses must undergo a daily inspection once a day before starting operation.", vi: "Xe kinh doanh vận tải như taxi, xe buýt phải thực hiện kiểm tra hàng ngày mỗi ngày một lần trước khi xuất bến." }, answer: true, explanation: { ja: "正解はマルです。自家用車とは異なり、事業用自動車は毎日運行開始前に日常点検を実施する義務があります。", en: "True. Unlike private cars, commercial vehicles legally require a daily pre-trip inspection.", vi: "Đúng. Khác với xe cá nhân, xe kinh doanh bắt buộc phải kiểm tra hàng ngày trước khi chạy." } },
+      { id: "m1", category: "moped", badge: "原付・最高速度", text: { ja: "原動機付自転車の法定最高速度は、道路標識などで指定されていなければ時速30キロメートルである。", en: "The statutory maximum speed limit for a moped (up to 50cc) is 30 km/h unless otherwise specified by signs.", vi: "Tốc độ tối đa theo luật định của xe gắn máy (dưới 50cc) là 30 km/h nếu không có biển báo khác." }, answer: true, explanation: { ja: "正解はマルです。原付の法定最高速度は30km/hです。40km/hや50km/hの標識がある道路でも、原付は30km/hを超えて走れません。", en: "True. Mopeds are capped at 30 km/h even on roads posted at 40 or 50 km/h.", vi: "Đúng. Xe gắn máy 50cc tối đa chỉ được chạy 30 km/h, kể cả ở đường có biển báo 40 hay 50 km/h." } },
+      { id: "m2", category: "moped", badge: "原付・二段階右折", text: { ja: "原動機付自転車は、片側3車線（車両通行帯が3つ以上）ある交通整理の行われている交差点で右折するとき、標識がなければ二段階右折をしなければならない。", en: "A moped must make a two-stage right turn at a signalized intersection with 3 or more lanes in one direction, unless a sign prohibits it.", vi: "Xe gắn máy phải rẽ phải 2 bước tại ngã tư có đèn tín hiệu với từ 3 làn xe cùng chiều trở lên (nếu không có biển cấm)." }, answer: true, explanation: { ja: "正解はマルです。車両通行帯が3つ以上ある道路の交差点（交通整理あり）や「二段階右折」標識がある場所では、二段階右折が義務です。", en: "True. Two-stage right turns are mandatory at signalized intersections with 3+ lanes in one direction.", vi: "Đúng. Rẽ phải 2 bước là bắt buộc tại ngã tư có đèn giao thông và từ 3 làn đường trở lên." } },
+      { id: "m3", category: "moped", badge: "原付・二段階右折", text: { ja: "片側3車線の交差点であっても、「小回り右折」の標識がある場所では、原動機付自転車は二段階右折をしてはならない。", en: "Even at a 3-lane intersection, if a 'Small Right Turn' (direct right turn) sign is posted, mopeds must NOT make a two-stage right turn.", vi: "Ngay cả ở ngã tư 3 làn xe, nếu có biển báo 'Rẽ phải vòng nhỏ' (Komawari), xe gắn máy KHÔNG được rẽ 2 bước." }, answer: true, explanation: { ja: "正解はマルです。二段階右折禁止（小回り右折）の標識がある交差点では、車線数にかかわらず小回り右折を行います。", en: "True. Follow the Small Right Turn sign and turn from the center-side lane directly.", vi: "Đúng. Khi có biển chỉ dẫn rẽ phải trực tiếp (Komawari), phải đi theo hướng dẫn đó." } },
+      { id: "m4", category: "moped", badge: "原付・二人乗り", text: { ja: "原動機付自転車は、免許を取得してから1年以上経過していれば、後部座席やステップがある車両に限り二人乗りをすることができる。", en: "A moped rider who has held a license for over 1 year may carry a passenger if the moped has a rear seat and footpegs.", vi: "Người lái xe gắn máy có bằng trên 1 năm được phép chở thêm người nếu xe có yên sau và chỗ để chân." }, answer: false, explanation: { ja: "正解はバツです。原動機付自転車は免許歴にかかわらず「二人乗り禁止」です（定員1名）。", en: "False. Carrying a passenger on a 50cc moped is always prohibited regardless of license tenure.", vi: "Sai. Xe gắn máy 50cc tuyệt đối cấm chở 2 người bất kể đã có bằng bao lâu." } },
+      { id: "m5", category: "moped", badge: "原付・積載制限", text: { ja: "原動機付自転車の荷台に積載できる荷物の重さは、最大30キログラムまでと定められている。", en: "The maximum cargo weight allowed on the rear rack of a moped is 30 kilograms.", vi: "Trọng lượng hàng hóa tối đa được phép chở trên giá chở hàng của xe gắn máy là 30 kg." }, answer: true, explanation: { ja: "正解はマルです。原付の積載制限は重量「30kgまで」、高さ「地上から2mまで」等と定められています。", en: "True. The weight limit is 30 kg, and height limit is 2m from the ground.", vi: "Đúng. Giới hạn trọng lượng hàng hóa của xe gắn máy là 30 kg và chiều cao tối đa 2m tính từ mặt đất." } },
+      { id: "m6", category: "moped", badge: "原付・押し歩き", text: { ja: "原動機付自転車のエンジンを切り、車から降りて押して歩いているときは、歩行者として扱われるため、歩道を通行することができる。", en: "When pushing a moped on foot with the engine off, you are treated as a pedestrian and may use the sidewalk.", vi: "Khi tắt máy và xuống dắt bộ xe gắn máy, bạn được coi là người đi bộ và có thể đi trên vỉa hè." }, answer: true, explanation: { ja: "正解はマルです。ただし、側車付きや他の車をけん引している場合を除きます。エンジンをかけたまま押すのも不可です。", en: "True, as long as the engine is off and no sidecar or trailer is attached.", vi: "Đúng, miễn là đã tắt máy và không kéo theo xe khác." } },
+      { id: "m7", category: "moped", badge: "原付・高速道路", text: { ja: "原動機付自転車は、高速自動車国道は通行できないが、一般道路に近い自動車専用道路であれば通行することができる。", en: "Mopeds cannot use national expressways, but they are allowed on motor-vehicle-only roads.", vi: "Xe gắn máy không được đi trên đường cao tốc quốc gia, nhưng được đi trên đường dành riêng cho ô tô." }, answer: false, explanation: { ja: "正解はバツです。原付は「高速自動車国道」だけでなく「自動車専用道路」も通行禁止です。", en: "False. Mopeds are prohibited from both expressways and motor-vehicle-only roads.", vi: "Sai. Xe gắn máy bị cấm trên cả đường cao tốc và đường dành riêng cho ô tô." } },
+      { id: "m8", category: "moped", badge: "原付・ヘルメット", text: { ja: "原動機付自転車を運転するときは、乗車用ヘルメットをかぶるだけでなく、あごひもを確実に締めなければならない。", en: "When riding a moped, you must not only wear a helmet but also securely fasten the chin strap.", vi: "Khi lái xe gắn máy, không chỉ đội mũ bảo hiểm mà còn phải cài chặt quai mũ." }, answer: true, explanation: { ja: "正解はマルです。あごひもを締めていないとヘルメット着用義務違反（または安全運転義務違反）となり、事故時に脱げて非常に危険です。", en: "True. Fastening the chin strap is mandatory for proper helmet use.", vi: "Đúng. Bắt buộc phải cài quai mũ bảo hiểm chắc chắn." } },
+      { id: "m9", category: "moped", badge: "原付・二段階右折合図", text: { ja: "原動機付自転車で二段階右折をするときは、交差点に入る30メートル手前から右折の合図を出して直進し、向こう側の角で向きを変えてからは合図を消す。", en: "When making a two-stage right turn on a moped, signal a right turn 30m before the intersection while going straight, then turn off the signal after turning at the far corner.", vi: "Khi rẽ phải 2 bước bằng xe gắn máy, bật xi-nhan phải trước ngã tư 30m khi đi thẳng qua, sau khi quay đầu ở góc bên kia thì tắt xi-nhan." }, answer: true, explanation: { ja: "正解はマルです。直進中も「右折の合図」を出し続け、向こう側で方向を変えた後に合図を消します。", en: "True. Keep the right turn signal on while crossing straight to the far corner, then cancel it after pivoting.", vi: "Đúng. Bật xi-nhan phải khi đi thẳng sang góc đối diện, sau khi xoay xe thì tắt xi-nhan." } },
+      { id: "m10", category: "moped", badge: "原付・歩道横断", text: { ja: "原動機付自転車で道路外のガソリンスタンドに入るため歩道を横切るときは、歩行者がいなくても一時停止しなければならない。", en: "When crossing a sidewalk on a moped to enter a gas station off the road, you must make a complete stop even if no pedestrians are present.", vi: "Khi lái xe gắn máy băng qua vỉa hè để vào trạm xăng, phải dừng hẳn lại ngay cả khi không có người đi bộ." }, answer: true, explanation: { ja: "正解はマルです。歩道や路側帯を横切る直前では、歩行者の有無にかかわらず必ず一時停止して安全確認をする義務があります。", en: "True. Always stop just before crossing a sidewalk regardless of whether pedestrians are visible.", vi: "Đúng. Bắt buộc phải dừng hẳn trước khi cắt ngang vỉa hè dù có người đi bộ hay không." } }
+    ];
+
+    // ==================== HAZARD SCENARIOS ====================
+    const HAZARD_SCENARIOS = [
+      {
+        title: "シーン1：中央線のない生活道路（2026年9月改正・法定30km/h）",
+        speedLimit: "法定 30 km/h",
+        ttsSummary: "中央線のない生活道路を走行中です。1つ目、駐車車両の陰から子どもが飛び出す危険。2つ目、後方または前方からの自転車のふらつき・ながらスマホ。3つ目、見通しの悪い十字路からの飛び出しに注意しましょう。",
+        hotspots: [
+          { x: 240, y: 175, r: 42, label: "駐車トラック陰の歩行者飛び出し" },
+          { x: 520, y: 215, r: 42, label: "自転車の車道側への急なふらつき" },
+          { x: 640, y: 130, r: 45, label: "一時停止のない路地からの飛び出し" }
+        ],
+        questions: [
+          { text: "この道路には中央線がないため、2026年9月以降は標識がなくても法定速度30km/h以下で走行しなければならない。", answer: true },
+          { text: "前方の駐車車両のそばを通過するときは、陰から子どもなどが飛び出すおそれがあるため、安全な間隔を空けるか徐行する。", answer: true },
+          { text: "前方を走る自転車を追い越す際、警音器（クラクション）を鳴らして注意を促してから一気に加速して通り過ぎるとよい。", answer: false }
+        ]
+      },
+      {
+        title: "シーン2：夕暮れの交差点（右直事故・横断歩行者）",
+        speedLimit: "指定 40 km/h",
+        ttsSummary: "夕暮れ時の交差点を右折しようとしています。1つ目、対向の大型車の陰から直進してくる二輪車。2つ目、右折先の横断歩道を渡ろうとする黒っぽい服の歩行者。3つ目、早めの前照灯点灯による自車の視認性確保が重要です。",
+        hotspots: [
+          { x: 420, y: 130, r: 45, label: "対向車の陰から直進するバイク（右直事故）" },
+          { x: 610, y: 245, r: 42, label: "夕暮れの横断歩道に近づく歩行者" },
+          { x: 180, y: 245, r: 42, label: "左後方の死角にいる自転車の巻き込み" }
+        ],
+        questions: [
+          { text: "対向の大型車が右折待ちで停止していても、その陰から直進してくる二輪車がいるかもしれないため安全を確認してから右折する。", answer: true },
+          { text: "夕暮れ時はまだ周囲が見えるため、完全に暗くなるまで前照灯（ヘッドライト）をつけずに走行したほうが対向車の迷惑にならない。", answer: false },
+          { text: "右折先の横断歩道に歩行者が近づいている場合、歩行者が止まってくれそうなら車が先に通過してよい。", answer: false }
+        ]
+      }
+    ];
+
+    // ==================== INSTRUCTOR DASHBOARD DATA ====================
+    const INITIAL_STUDENTS = [
+      { id: "S-1012", name: "高橋 美咲", type: "普通AT", passRate: 94, hazardScore: "2/2点", weakArea: "なし (合格圏)", scores: { law2026: 100, regular: 92, hazard: 100 }, lastActive: "10分前" },
+      { id: "S-1024", name: "田中 翔太", type: "普通MT", passRate: 58, hazardScore: "0/2点", weakArea: "2026法改正・生活道路30km/h", scores: { law2026: 45, regular: 62, hazard: 50 }, lastActive: "1時間前" },
+      { id: "S-1035", name: "グエン・ミン", type: "普通AT (VI)", passRate: 76, hazardScore: "2/2点", weakArea: "ひっかけ・路側帯", scores: { law2026: 83, regular: 70, hazard: 100 }, lastActive: "今日" },
+      { id: "S-1041", name: "鈴木 健二", type: "普通二種", passRate: 91, hazardScore: "2/2点", weakArea: "なし (合格圏)", scores: { law2026: 90, regular: 92, hazard: 100 }, lastActive: "昨日" },
+      { id: "S-1058", name: "山本 蓮", type: "原付・普通", passRate: 54, hazardScore: "0/2点", weakArea: "二段階右折・踏切", scores: { law2026: 67, regular: 50, hazard: 40 }, lastActive: "3日前" }
+    ];
+
+    // ==================== APP STATE ====================
+    let state = {
+      lang: "ja",
+      streak: 1,
+      xp: 30,
+      km: 12.5,
+      dailyCompleted: 0,
+      history: {},
+      challengeBank: [],
+      currentCategory: "all",
+      currentQuestionIdx: 0,
+      answeredCurrent: false,
+      ttsEnabled: true,
+      ttsRate: 1.25,
+      isListening: false,
+      hazardScenarioIdx: 0,
+      hazardPlaying: true,
+      hazardTick: 0,
+      hazardFound: [],
+      hazardAnswers: [null, null, null],
+      hazardPassed: false,
+      students: INITIAL_STUDENTS,
+      instFilter: "all",
+      selectedStudentId: "S-1024"
+    };
+
+    try {
+      const saved = localStorage.getItem("menkyo_voice_quest_v3");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        state = { ...state, ...parsed, isListening: false, answeredCurrent: false };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem("menkyo_voice_quest_v3", JSON.stringify({
+          lang: state.lang,
+          streak: state.streak,
+          xp: state.xp,
+          km: state.km,
+          dailyCompleted: state.dailyCompleted,
+          history: state.history,
+          challengeBank: state.challengeBank,
+          ttsEnabled: state.ttsEnabled,
+          ttsRate: state.ttsRate,
+          hazardPassed: state.hazardPassed,
+          students: state.students
+        }));
+      } catch (e) {}
+    }
+
+    // ==================== UTILITIES ====================
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function copyTextSafe(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(successMsg); } catch (e) { showToast("コピーに失敗しました"); }
+      document.body.removeChild(ta);
+    }
+
+    function getSpeechLang() {
+      if (state.lang === "en") return "en-US";
+      if (state.lang === "vi") return "vi-VN";
+      return "ja-JP";
+    }
+
+    function speakText(text) {
+      if (!state.ttsEnabled || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const uttr = new SpeechSynthesisUtterance(text);
+        uttr.lang = getSpeechLang();
+        uttr.rate = state.ttsRate;
+        window.speechSynthesis.speak(uttr);
+      } catch (e) {}
+    }
+
+    function applyLanguageUI() {
+      const dict = UI_I18N[state.lang] || UI_I18N.ja;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById("lang-select").value = state.lang;
+    }
+
+    function getPassRate() {
+      const keys = Object.keys(state.history);
+      if (keys.length === 0) return 52;
+      const correct = keys.filter(k => state.history[k]).length;
+      const ratio = correct / keys.length;
+      return Math.min(99, Math.max(35, Math.round(40 + ratio * 58)));
+    }
+
+    function getCategoryScore(catKey) {
+      const qs = QUESTIONS.filter(q => q.category === catKey);
+      const answered = qs.filter(q => state.history[q.id] !== undefined);
+      if (answered.length === 0) return 50;
+      const ok = answered.filter(q => state.history[q.id]).length;
+      return Math.round((ok / answered.length) * 100);
+    }
+
+    function updateGlobalUI() {
+      const rate = getPassRate();
+      document.getElementById("header-streak").textContent = state.lang === "ja" ? `${state.streak}日` : `${state.streak}d`;
+      document.getElementById("header-pass-rate").textContent = rate;
+      document.getElementById("home-pass-rate").textContent = rate;
+      document.getElementById("home-pass-bar").style.width = `${rate}%`;
+      document.getElementById("home-xp").textContent = state.xp;
+      document.getElementById("home-km").textContent = state.km.toFixed(1);
+      document.getElementById("home-km-bar").style.width = `${Math.min(100, state.km)}%`;
+      document.getElementById("daily-quest-status").textContent = `${Math.min(3, state.dailyCompleted)} / 3`;
+      document.getElementById("home-challenge-count").textContent = state.challengeBank.length;
+      document.getElementById("tab-challenge-count").textContent = state.challengeBank.length;
+
+      const pill = document.getElementById("header-pass-pill");
+      const dot = document.getElementById("header-pass-dot");
+      const badge = document.getElementById("home-traffic-badge");
+      const bar = document.getElementById("home-pass-bar");
+
+      if (rate >= 90) {
+        pill.className = "hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border bg-emerald-50 border-emerald-200 text-emerald-700";
+        dot.className = "w-2 h-2 rounded-full bg-emerald-500";
+        badge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700";
+        badge.textContent = state.lang === "en" ? "Pass Ready" : state.lang === "vi" ? "Đủ điểm đỗ" : "合格圏 (青信号)";
+        bar.className = "h-full bg-emerald-500 transition-all duration-500";
+      } else if (rate >= 65) {
+        pill.className = "hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border bg-amber-50 border-amber-200 text-amber-700";
+        dot.className = "w-2 h-2 rounded-full bg-amber-500";
+        badge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700";
+        badge.textContent = state.lang === "en" ? "Almost There" : state.lang === "vi" ? "Sắp đạt" : "あと一歩 (黄信号)";
+        bar.className = "h-full bg-amber-500 transition-all duration-500";
+      } else {
+        pill.className = "hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border bg-rose-50 border-rose-200 text-rose-700";
+        dot.className = "w-2 h-2 rounded-full bg-rose-500";
+        badge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700";
+        badge.textContent = state.lang === "en" ? "Needs Study" : state.lang === "vi" ? "Cần ôn thêm" : "要対策 (赤信号)";
+        bar.className = "h-full bg-rose-500 transition-all duration-500";
+      }
+
+      document.getElementById("label-global-tts").textContent = state.ttsEnabled ? "音声ON" : "音声OFF";
+    }
+
+    // ==================== TAB NAVIGATION ====================
+    function switchTab(tabName) {
+      ["home", "quiz", "hazard", "analytics", "instructor"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
+      });
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? "nav-tab flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-indigo-600 text-indigo-600 whitespace-nowrap"
+          : "nav-tab flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap";
+      });
+      if (tabName === "analytics") renderAnalytics();
+      if (tabName === "hazard") renderHazardQuestions();
+      if (tabName === "quiz") {
+        syncCategoryPillsUI();
+        renderQuizQuestion(false);
+      }
+      if (tabName === "instructor") renderInstructorDashboard();
+    }
+
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // ==================== QUIZ LOGIC ====================
+    function getFilteredQuestions() {
+      if (state.currentCategory === "all") return QUESTIONS;
+      if (state.currentCategory === "challenge") {
+        const list = QUESTIONS.filter(q => state.challengeBank.includes(q.id));
+        return list.length > 0 ? list : QUESTIONS;
+      }
+      return QUESTIONS.filter(q => q.category === state.currentCategory);
+    }
+
+    function syncCategoryPillsUI() {
+      document.querySelectorAll(".cat-pill").forEach(p => {
+        p.className = p.dataset.cat === state.currentCategory
+          ? "cat-pill px-3 py-1.5 rounded-full text-xs font-bold bg-indigo-600 text-white"
+          : "cat-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
+      });
+    }
+
+    function renderQuizQuestion(autoSpeak = true) {
+      const list = getFilteredQuestions();
+      if (state.currentQuestionIdx >= list.length) state.currentQuestionIdx = 0;
+      const q = list[state.currentQuestionIdx];
+      state.answeredCurrent = false;
+
+      const qText = q.text[state.lang] || q.text.ja;
+      document.getElementById("q-badge").textContent = q.badge;
+      document.getElementById("q-progress").textContent = `${state.currentQuestionIdx + 1} / ${list.length}`;
+      document.getElementById("q-text").textContent = qText;
+      document.getElementById("q-feedback").classList.add("hidden");
+      document.getElementById("btn-ans-true").disabled = false;
+      document.getElementById("btn-ans-false").disabled = false;
+      document.getElementById("btn-ans-true").classList.remove("ring-2", "ring-emerald-500", "bg-emerald-50", "opacity-50");
+      document.getElementById("btn-ans-false").classList.remove("ring-2", "ring-rose-500", "bg-rose-50", "opacity-50");
+
+      if (autoSpeak) speakText(qText);
+    }
+
+    function submitQuizAnswer(userAns) {
+      if (state.answeredCurrent) return;
+      const list = getFilteredQuestions();
+      const q = list[state.currentQuestionIdx];
+      state.answeredCurrent = true;
+
+      const isCorrect = userAns === q.answer;
+      state.history[q.id] = isCorrect;
+      state.dailyCompleted += 1;
+
+      if (isCorrect) {
+        state.xp += 15;
+        state.km = Math.min(100, state.km + 2.5);
+        state.challengeBank = state.challengeBank.filter(id => id !== q.id);
+        if (state.dailyCompleted === 3 && typeof confetti === "function") {
+          confetti({ particleCount: 60, spread: 60, origin: { y: 0.7 } });
+          showToast("今日の1分ミッション達成！連続記録キープ！");
+        }
+      } else {
+        if (!state.challengeBank.includes(q.id)) state.challengeBank.push(q.id);
+      }
+
+      saveState();
+      updateGlobalUI();
+
+      const fb = document.getElementById("q-feedback");
+      fb.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-rose-50", "border-rose-200");
+      if (isCorrect) {
+        fb.classList.add("bg-emerald-50", "border-emerald-200");
+        document.getElementById("fb-icon").textContent = "⭕";
+        document.getElementById("fb-title").textContent = state.lang === "en" ? "Correct! (+15 XP / +2.5km)" : state.lang === "vi" ? "Chính xác! (+15 XP / +2.5km)" : "正解！ (+15 XP / +2.5km)";
+        document.getElementById("fb-title").className = "font-extrabold text-base text-emerald-800";
+      } else {
+        fb.classList.add("bg-rose-50", "border-rose-200");
+        document.getElementById("fb-icon").textContent = "❌";
+        document.getElementById("fb-title").textContent = state.lang === "en" ? "Incorrect (Saved to Challenge Bank)" : state.lang === "vi" ? "Chưa đúng (Đã lưu vào mục ôn tập)" : "不正解…（苦手バンクに保存しました）";
+        document.getElementById("fb-title").className = "font-extrabold text-base text-rose-800";
+      }
+      const expText = q.explanation[state.lang] || q.explanation.ja;
+      document.getElementById("fb-explanation").textContent = expText;
+
+      document.getElementById("btn-ans-true").disabled = true;
+      document.getElementById("btn-ans-false").disabled = true;
+      if (userAns) {
+        document.getElementById("btn-ans-true").classList.add("ring-2", isCorrect ? "ring-emerald-500" : "ring-rose-500");
+        document.getElementById("btn-ans-false").classList.add("opacity-50");
+      } else {
+        document.getElementById("btn-ans-false").classList.add("ring-2", isCorrect ? "ring-emerald-500" : "ring-rose-500");
+        document.getElementById("btn-ans-true").classList.add("opacity-50");
+      }
+
+      speakText(expText);
+    }
+
+    document.getElementById("btn-ans-true").addEventListener("click", () => submitQuizAnswer(true));
+    document.getElementById("btn-ans-false").addEventListener("click", () => submitQuizAnswer(false));
+    document.getElementById("btn-next-question").addEventListener("click", () => {
+      state.currentQuestionIdx += 1;
+      renderQuizQuestion(true);
+    });
+    document.getElementById("btn-read-question").addEventListener("click", () => {
+      const list = getFilteredQuestions();
+      const q = list[state.currentQuestionIdx];
+      speakText(q.text[state.lang] || q.text.ja);
+    });
+    document.getElementById("btn-read-explanation").addEventListener("click", () => {
+      const list = getFilteredQuestions();
+      const q = list[state.currentQuestionIdx];
+      speakText(q.explanation[state.lang] || q.explanation.ja);
+    });
+
+    document.querySelectorAll(".cat-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        const cat = pill.dataset.cat;
+        if (cat === "challenge" && state.challengeBank.length === 0) {
+          showToast("苦手バンクは現在0問です。全問題から出題します。");
+        }
+        state.currentCategory = cat;
+        state.currentQuestionIdx = 0;
+        syncCategoryPillsUI();
+        renderQuizQuestion(true);
+      });
+    });
+
+    document.getElementById("btn-start-daily").addEventListener("click", () => {
+      state.currentCategory = "law2026";
+      state.currentQuestionIdx = 0;
+      switchTab("quiz");
+      renderQuizQuestion(true);
+    });
+
+    document.querySelectorAll(".launcher-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.launch;
+        if (target === "hazard") switchTab("hazard");
+        else if (target === "instructor") switchTab("instructor");
+        else {
+          state.currentCategory = target;
+          state.currentQuestionIdx = 0;
+          switchTab("quiz");
+          renderQuizQuestion(true);
+        }
+      });
+    });
+
+    document.getElementById("lang-select").addEventListener("change", (e) => {
+      state.lang = e.target.value;
+      saveState();
+      applyLanguageUI();
+      updateGlobalUI();
+      renderQuizQuestion(false);
+      showToast(state.lang === "en" ? "Switched to English" : state.lang === "vi" ? "Đã chuyển sang Tiếng Việt" : "日本語に切り替えました");
+    });
+
+    document.getElementById("btn-global-tts").addEventListener("click", () => {
+      state.ttsEnabled = !state.ttsEnabled;
+      if (!state.ttsEnabled && "speechSynthesis" in window) window.speechSynthesis.cancel();
+      saveState();
+      updateGlobalUI();
+      showToast(state.ttsEnabled ? "音声読み上げをONにしました" : "音声読み上げをOFFにしました");
+    });
+
+    document.getElementById("tts-rate").addEventListener("change", (e) => {
+      state.ttsRate = parseFloat(e.target.value);
+      saveState();
+    });
+
+    // ==================== VOICE RECOGNITION (MULTILINGUAL) ====================
+    let recognition = null;
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    document.getElementById("btn-voice-mic").addEventListener("click", () => {
+      if (!SpeechRec) {
+        showToast("お使いのブラウザは音声入力に非対応です（下の○/×ボタンをご利用ください）");
+        return;
+      }
+      if (state.isListening && recognition) {
+        recognition.stop();
+        return;
+      }
+      try {
+        recognition = new SpeechRec();
+        recognition.lang = getSpeechLang();
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 3;
+
+        recognition.onstart = () => {
+          state.isListening = true;
+          const micBtn = document.getElementById("btn-voice-mic");
+          micBtn.classList.remove("bg-indigo-600");
+          micBtn.classList.add("bg-rose-600", "pulse-ring");
+          document.getElementById("voice-status-title").textContent = "聴き取り中…「マル/バツ」「True/False」「Đúng/Sai」";
+          document.getElementById("voice-transcript-box").textContent = "🎤 Listening...";
+        };
+
+        recognition.onresult = (event) => {
+          const transcript = event.results[0][0].transcript.trim().toLowerCase();
+          document.getElementById("voice-transcript-box").textContent = `「${transcript}」`;
+          if (/まる|丸|マル|はい|正|ただしい|true|yes|correct|đúng|1/.test(transcript)) {
+            submitQuizAnswer(true);
+          } else if (/ばつ|バツ|×|いいえ|誤|ちがう|まちがい|false|no|wrong|sai|2/.test(transcript)) {
+            submitQuizAnswer(false);
+          } else if (/つぎ|次|next|tiếp/.test(transcript)) {
+            if (state.answeredCurrent) {
+              state.currentQuestionIdx += 1;
+              renderQuizQuestion(true);
+            }
+          } else {
+            showToast(`「${transcript}」と認識しました。「マル/True/Đúng」または「バツ/False/Sai」と話してください。`);
+          }
+        };
+
+        recognition.onerror = () => {
+          showToast("音声を認識できませんでした。ボタンまたは再度マイクをお試しください。");
+        };
+
+        recognition.onend = () => {
+          state.isListening = false;
+          const micBtn = document.getElementById("btn-voice-mic");
+          micBtn.classList.add("bg-indigo-600");
+          micBtn.classList.remove("bg-rose-600", "pulse-ring");
+          document.getElementById("voice-status-title").textContent = "音声で回答する（「マル」または「バツ」）";
+        };
+
+        recognition.start();
+      } catch (err) {
+        showToast("マイクの起動に失敗しました。ブラウザの権限設定をご確認ください。");
+      }
+    });
+
+    // ==================== HAZARD SIMULATOR (CANVAS) ====================
+    const hCanvas = document.getElementById("hazard-canvas");
+    const hCtx = hCanvas.getContext("2d");
+
+    function drawHazardFrame() {
+      const sc = HAZARD_SCENARIOS[state.hazardScenarioIdx];
+      const w = hCanvas.width;
+      const h = hCanvas.height;
+      const t = state.hazardTick;
+
+      hCtx.clearRect(0, 0, w, h);
+
+      if (state.hazardScenarioIdx === 0) {
+        hCtx.fillStyle = "#d1fae5";
+        hCtx.fillRect(0, 0, w, h);
+        hCtx.fillStyle = "#475569";
+        hCtx.fillRect(0, 110, w, 170);
+        hCtx.strokeStyle = "#ffffff";
+        hCtx.lineWidth = 3;
+        hCtx.beginPath();
+        hCtx.moveTo(0, 118); hCtx.lineTo(w, 118);
+        hCtx.moveTo(0, 272); hCtx.lineTo(w, 272);
+        hCtx.stroke();
+
+        hCtx.fillStyle = "#475569";
+        hCtx.fillRect(600, 0, 80, 120);
+
+        hCtx.fillStyle = "#ffffff";
+        hCtx.beginPath(); hCtx.arc(100, 65, 22, 0, Math.PI * 2); hCtx.fill();
+        hCtx.strokeStyle = "#ef4444"; hCtx.lineWidth = 4; hCtx.stroke();
+        hCtx.fillStyle = "#0f172a"; hCtx.font = "bold 16px sans-serif"; hCtx.textAlign = "center";
+        hCtx.fillText("30", 100, 71);
+
+        hCtx.fillStyle = "#e2e8f0";
+        hCtx.fillRect(180, 125, 90, 44);
+        hCtx.fillStyle = "#334155";
+        hCtx.fillRect(250, 130, 18, 34);
+
+        const childY = 172 + Math.sin(t * 0.08) * 8;
+        hCtx.fillStyle = "#f59e0b";
+        hCtx.beginPath(); hCtx.arc(240, childY, 10, 0, Math.PI * 2); hCtx.fill();
+
+        const bikeX = 480 + ((t * 1.2) % 90);
+        const bikeY = 215 + Math.sin(t * 0.1) * 10;
+        hCtx.fillStyle = "#38bdf8";
+        hCtx.beginPath(); hCtx.arc(bikeX, bikeY, 10, 0, Math.PI * 2); hCtx.fill();
+        hCtx.fillStyle = "#ffffff"; hCtx.font = "11px sans-serif";
+        hCtx.fillText("🚲", bikeX, bikeY + 4);
+
+        const alleyY = 95 + Math.sin(t * 0.07) * 12;
+        hCtx.fillStyle = "#f43f5e";
+        hCtx.fillRect(622, alleyY, 36, 40);
+
+        hCtx.fillStyle = "#6366f1";
+        hCtx.fillRect(60, 200, 68, 36);
+        hCtx.fillStyle = "#ffffff"; hCtx.font = "bold 11px sans-serif";
+        hCtx.fillText("自車", 94, 222);
+      } else {
+        hCtx.fillStyle = "#1e293b";
+        hCtx.fillRect(0, 0, w, h);
+        hCtx.fillStyle = "#334155";
+        hCtx.fillRect(0, 110, w, 160);
+        hCtx.fillRect(320, 0, 160, h);
+
+        hCtx.fillStyle = "#cbd5e1";
+        for (let i = 0; i < 6; i++) {
+          hCtx.fillRect(495, 120 + i * 24, 30, 12);
+        }
+
+        hCtx.fillStyle = "#94a3b8";
+        hCtx.fillRect(440, 125, 70, 38);
+
+        const motoX = 490 - ((t * 2.2) % 140);
+        hCtx.fillStyle = "#f43f5e";
+        hCtx.beginPath(); hCtx.arc(motoX, 130, 10, 0, Math.PI * 2); hCtx.fill();
+
+        const pedY = 260 - Math.abs(Math.sin(t * 0.05) * 35);
+        hCtx.fillStyle = "#fbbf24";
+        hCtx.beginPath(); hCtx.arc(610, pedY, 10, 0, Math.PI * 2); hCtx.fill();
+
+        hCtx.fillStyle = "#38bdf8";
+        hCtx.beginPath(); hCtx.arc(180 + Math.sin(t * 0.05) * 10, 245, 10, 0, Math.PI * 2); hCtx.fill();
+
+        hCtx.fillStyle = "#6366f1";
+        hCtx.fillRect(210, 198, 68, 36);
+        hCtx.fillStyle = "#ffffff"; hCtx.font = "bold 11px sans-serif";
+        hCtx.fillText("自車", 244, 220);
+      }
+
+      state.hazardFound.forEach(idx => {
+        const hs = sc.hotspots[idx];
+        hCtx.strokeStyle = "#10b981";
+        hCtx.lineWidth = 4;
+        hCtx.beginPath();
+        hCtx.arc(hs.x, hs.y, hs.r, 0, Math.PI * 2);
+        hCtx.stroke();
+      });
+    }
+
+    function hazardLoop() {
+      if (state.hazardPlaying) {
+        state.hazardTick += 1;
+        drawHazardFrame();
+      }
+      window._hazardRaf = requestAnimationFrame(hazardLoop);
+    }
+
+    hCanvas.addEventListener("click", (e) => {
+      const rect = hCanvas.getBoundingClientRect();
+      const scaleX = hCanvas.width / rect.width;
+      const scaleY = hCanvas.height / rect.height;
+      const x = (e.clientX - rect.left) * scaleX;
+      const y = (e.clientY - rect.top) * scaleY;
+
+      const sc = HAZARD_SCENARIOS[state.hazardScenarioIdx];
+      let hit = false;
+      sc.hotspots.forEach((hs, idx) => {
+        const dist = Math.hypot(x - hs.x, y - hs.y);
+        if (dist <= hs.r + 12 && !state.hazardFound.includes(idx)) {
+          state.hazardFound.push(idx);
+          hit = true;
+          showToast(`危険発見！：${hs.label}`);
+          speakText(`危険を発見しました。${hs.label}`);
+        }
+      });
+
+      if (hit) {
+        document.getElementById("hazard-found-count").textContent = state.hazardFound.length;
+        sc.hotspots.forEach((hs, idx) => {
+          const slot = document.getElementById(`hz-slot-${idx}`);
+          if (state.hazardFound.includes(idx)) {
+            slot.className = "p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold";
+            slot.textContent = `✅ 発見：${hs.label}`;
+          }
+        });
+        drawHazardFrame();
+      }
+    });
+
+    function renderHazardQuestions() {
+      const sc = HAZARD_SCENARIOS[state.hazardScenarioIdx];
+      document.getElementById("hazard-speed-badge").textContent = sc.speedLimit;
+      document.getElementById("hazard-found-count").textContent = state.hazardFound.length;
+      document.getElementById("hazard-grade-result").textContent = "";
+
+      sc.hotspots.forEach((_, idx) => {
+        const slot = document.getElementById(`hz-slot-${idx}`);
+        if (state.hazardFound.includes(idx)) {
+          slot.className = "p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold";
+          slot.textContent = `✅ 発見：${sc.hotspots[idx].label}`;
+        } else {
+          slot.className = "p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-500";
+          slot.textContent = `危険ポイント${idx + 1}：未発見（画面をタップ）`;
+        }
+      });
+
+      const container = document.getElementById("hazard-questions-container");
+      container.innerHTML = "";
+      sc.questions.forEach((q, idx) => {
+        const row = document.createElement("div");
+        row.className = "p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2";
+        row.innerHTML = `
+          <span class="text-xs sm:text-sm font-medium text-slate-800">${idx + 1}. ${q.text}</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button data-hq="${idx}" data-val="true" class="hq-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border ${state.hazardAnswers[idx] === true ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-300'}">○</button>
+            <button data-hq="${idx}" data-val="false" class="hq-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border ${state.hazardAnswers[idx] === false ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-700 border-slate-300'}">×</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      container.querySelectorAll(".hq-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.dataset.hq);
+          state.hazardAnswers[idx] = btn.dataset.val === "true";
+          renderHazardQuestions();
+        });
+      });
+    }
+
+    document.getElementById("btn-grade-hazard").addEventListener("click", () => {
+      const sc = HAZARD_SCENARIOS[state.hazardScenarioIdx];
+      if (state.hazardAnswers.includes(null)) {
+        showToast("3問すべてに○か×を選択してください。");
+        return;
+      }
+      const allCorrect = sc.questions.every((q, idx) => q.answer === state.hazardAnswers[idx]);
+      const resEl = document.getElementById("hazard-grade-result");
+      if (allCorrect) {
+        resEl.className = "text-xs sm:text-sm font-extrabold text-emerald-700";
+        resEl.textContent = "🎉 3問全問正解！本免配点 ＋2点 獲得！";
+        state.xp += 30;
+        state.km = Math.min(100, state.km + 5);
+        state.hazardPassed = true;
+        saveState();
+        updateGlobalUI();
+        speakText("おめでとうございます！3問すべて正解で2点獲得です。");
+      } else {
+        resEl.className = "text-xs sm:text-sm font-extrabold text-rose-700";
+        resEl.textContent = "❌ 1問以上誤りがあるため0点です。危険箇所を確認しましょう。";
+        speakText("おしい！本免のイラスト問題は3つすべて正解しないと0点になります。解説を確認しましょう。");
+      }
+    });
+
+    document.getElementById("btn-hazard-play").addEventListener("click", () => { state.hazardPlaying = !state.hazardPlaying; });
+    document.getElementById("btn-hazard-reset").addEventListener("click", () => {
+      state.hazardFound = [];
+      state.hazardAnswers = [null, null, null];
+      state.hazardTick = 0;
+      renderHazardQuestions();
+      drawHazardFrame();
+    });
+    document.getElementById("btn-hazard-tts").addEventListener("click", () => {
+      speakText(HAZARD_SCENARIOS[state.hazardScenarioIdx].ttsSummary);
+    });
+    document.querySelectorAll(".scenario-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.hazardScenarioIdx = parseInt(btn.dataset.scenario);
+        state.hazardFound = [];
+        state.hazardAnswers = [null, null, null];
+        document.querySelectorAll(".scenario-btn").forEach(b => {
+          b.className = parseInt(b.dataset.scenario) === state.hazardScenarioIdx
+            ? "scenario-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white"
+            : "scenario-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700";
+        });
+        renderHazardQuestions();
+        drawHazardFrame();
+      });
+    });
+
+    // ==================== ANALYTICS ====================
+    let analyticsChart = null;
+    function renderAnalytics() {
+      const cats = [
+        { key: "law2026", label: "2025-2026法改正" },
+        { key: "regular", label: "普通免許" },
+        { key: "class2", label: "二種免許" },
+        { key: "moped", label: "原付免許" }
+      ];
+      const scores = cats.map(c => getCategoryScore(c.key));
+
+      const ctx = document.getElementById("analytics-chart").getContext("2d");
+      if (analyticsChart) analyticsChart.destroy();
+      analyticsChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: cats.map(c => c.label),
+          datasets: [{
+            label: "正答率 (%)",
+            data: scores,
+            backgroundColor: ["#f43f5e", "#6366f1", "#a855f7", "#06b6d4"],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, max: 100 } },
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      const listEl = document.getElementById("challenge-bank-list");
+      if (state.challengeBank.length === 0) {
+        listEl.innerHTML = `<p class="text-slate-400">現在、苦手バンクに問題はありません。全問正解ペースです！</p>`;
+      } else {
+        listEl.innerHTML = "";
+        state.challengeBank.forEach(id => {
+          const q = QUESTIONS.find(item => item.id === id);
+          if (!q) return;
+          const div = document.createElement("div");
+          div.className = "p-3 rounded-xl bg-rose-50/70 border border-rose-200 text-slate-800";
+          div.innerHTML = `<span class="font-bold text-rose-700">[${q.badge}]</span> ${q.text[state.lang] || q.text.ja}`;
+          listEl.appendChild(div);
+        });
+      }
+    }
+
+    document.getElementById("btn-practice-challenge").addEventListener("click", () => {
+      state.currentCategory = "challenge";
+      state.currentQuestionIdx = 0;
+      switchTab("quiz");
+      renderQuizQuestion(true);
+    });
+
+    // ==================== INSTRUCTOR DASHBOARD (B2B2C) ====================
+    function buildMyStudentRecord() {
+      const id = (document.getElementById("stu-id-input").value || "S-1099").trim();
+      const name = (document.getElementById("stu-name-input").value || "あなた (体験生)").trim();
+      const passRate = getPassRate();
+      const lawScore = getCategoryScore("law2026");
+      const regScore = getCategoryScore("regular");
+      const hazScore = state.hazardPassed ? 100 : (state.hazardFound.length * 30);
+      const weak = state.challengeBank.length > 0
+        ? `苦手バンク ${state.challengeBank.length}問`
+        : (lawScore < 70 ? "2026法改正" : "バランス良好");
+
+      return {
+        id,
+        name,
+        type: state.lang === "en" ? "普通 (EN)" : state.lang === "vi" ? "普通 (VI)" : "普通AT",
+        passRate,
+        hazardScore: state.hazardPassed ? "2/2点" : `${state.hazardFound.length}/3発見`,
+        weakArea: weak,
+        scores: { law2026: lawScore, regular: regScore, hazard: hazScore },
+        lastActive: "たった今"
+      };
+    }
+
+    function renderInstructorDashboard() {
+      const total = state.students.length;
+      const avg = Math.round(state.students.reduce((s, st) => s + st.passRate, 0) / Math.max(1, total));
+      const alerts = state.students.filter(st => st.passRate < 65).length;
+      const ready = state.students.filter(st => st.passRate >= 90).length;
+
+      document.getElementById("inst-kpi-total").textContent = `${total}名`;
+      document.getElementById("inst-kpi-avg").textContent = `${avg}%`;
+      document.getElementById("inst-kpi-alert").textContent = `${alerts}名`;
+      document.getElementById("inst-kpi-ready").textContent = `${ready}名`;
+
+      const filtered = state.students.filter(st => {
+        if (state.instFilter === "alert") return st.passRate < 65;
+        if (state.instFilter === "ready") return st.passRate >= 90;
+        return true;
+      });
+
+      const tbody = document.getElementById("inst-student-tbody");
+      tbody.innerHTML = "";
+      filtered.forEach(st => {
+        const tr = document.createElement("tr");
+        const isSelected = st.id === state.selectedStudentId;
+        tr.className = `cursor-pointer hover:bg-slate-50 transition ${isSelected ? "bg-indigo-50/70" : ""}`;
+        const pillClass = st.passRate >= 90
+          ? "bg-emerald-100 text-emerald-700"
+          : st.passRate >= 65
+            ? "bg-amber-100 text-amber-700"
+            : "bg-rose-100 text-rose-700";
+
+        tr.innerHTML = `
+          <td class="py-2.5 pr-2 font-bold text-slate-900">${st.name}<div class="text-[10px] font-normal text-slate-400">${st.id} ・ ${st.lastActive}</div></td>
+          <td class="py-2.5 px-2 text-slate-600">${st.type}</td>
+          <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded-full font-bold text-[11px] ${pillClass}">${st.passRate}%</span></td>
+          <td class="py-2.5 px-2 font-semibold text-slate-700">${st.hazardScore}</td>
+          <td class="py-2.5 pl-2 text-slate-600">${st.weakArea}</td>
+        `;
+        tr.addEventListener("click", () => {
+          state.selectedStudentId = st.id;
+          renderInstructorDashboard();
+        });
+        tbody.appendChild(tr);
+      });
+
+      // Detail Panel
+      const sel = state.students.find(s => s.id === state.selectedStudentId) || state.students[0];
+      if (sel) {
+        document.getElementById("det-name").textContent = `${sel.name} (${sel.id})`;
+        document.getElementById("det-meta").textContent = `車種: ${sel.type} ｜ 合格予測: ${sel.passRate}% ｜ 最終学習: ${sel.lastActive}`;
+        document.getElementById("det-bars").innerHTML = `
+          <div>
+            <div class="flex justify-between font-semibold mb-1"><span>2025-2026 法改正</span><span>${sel.scores.law2026}%</span></div>
+            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="h-full bg-rose-500" style="width:${sel.scores.law2026}%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between font-semibold mb-1"><span>一般・ひっかけ問題</span><span>${sel.scores.regular}%</span></div>
+            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="h-full bg-indigo-500" style="width:${sel.scores.regular}%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between font-semibold mb-1"><span>危険予測スコア</span><span>${sel.scores.hazard}%</span></div>
+            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="h-full bg-amber-500" style="width:${sel.scores.hazard}%"></div></div>
+          </div>
+        `;
+      }
+    }
+
+    document.querySelectorAll(".inst-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.instFilter = btn.dataset.instFilter;
+        document.querySelectorAll(".inst-filter-btn").forEach(b => {
+          b.className = b.dataset.instFilter === state.instFilter
+            ? "inst-filter-btn px-2.5 py-1 rounded-lg font-bold bg-slate-900 text-white"
+            : "inst-filter-btn px-2.5 py-1 rounded-lg font-semibold bg-slate-100 text-slate-700";
+        });
+        renderInstructorDashboard();
+      });
+    });
+
+    document.getElementById("btn-sync-to-instructor").addEventListener("click", () => {
+      const rec = buildMyStudentRecord();
+      const idx = state.students.findIndex(s => s.id === rec.id);
+      if (idx >= 0) state.students[idx] = rec;
+      else state.students.unshift(rec);
+      state.selectedStudentId = rec.id;
+      saveState();
+      renderInstructorDashboard();
+      showToast(`「${rec.name}」の最新スコアを指導員ダッシュボードへ同期しました！`);
+    });
+
+    document.getElementById("btn-copy-share-code").addEventListener("click", () => {
+      const rec = buildMyStudentRecord();
+      const encoded = "MVQ-" + btoa(unescape(encodeURIComponent(JSON.stringify(rec))));
+      copyTextSafe(encoded, "共有コードをコピーしました！指導員へLINEやメールで送信できます。");
+    });
+
+    document.getElementById("btn-import-share-code").addEventListener("click", () => {
+      const raw = document.getElementById("import-share-code").value.trim();
+      if (!raw.startsWith("MVQ-")) {
+        showToast("有効な共有コード（MVQ-で始まる文字列）を入力してください。");
+        return;
+      }
+      try {
+        const jsonStr = decodeURIComponent(escape(atob(raw.slice(4))));
+        const rec = JSON.parse(jsonStr);
+        if (!rec.id || !rec.name) throw new Error("invalid");
+        const idx = state.students.findIndex(s => s.id === rec.id);
+        if (idx >= 0) state.students[idx] = rec;
+        else state.students.unshift(rec);
+        state.selectedStudentId = rec.id;
+        saveState();
+        document.getElementById("import-share-code").value = "";
+        renderInstructorDashboard();
+        showToast(`教習生「${rec.name}」の学習データを取り込みました！`);
+      } catch (e) {
+        showToast("共有コードの読み取りに失敗しました。");
+      }
+    });
+
+    document.getElementById("btn-copy-invite").addEventListener("click", () => {
+      const code = (document.getElementById("stu-school-code").value || "NII-2026").trim();
+      const msg = `【公式学科対策アプリのご案内】入校コード「${code}」を入力して「メンキョ・ボイスクエスト」で毎日1分の音声学習を始めましょう！仮免・本免の一発合格をサポートします。`;
+      copyTextSafe(msg, "入校生向けの公式配布案内文をコピーしました！");
+    });
+
+    document.getElementById("btn-send-advice").addEventListener("click", () => {
+      const txt = document.getElementById("inst-advice-text").value.trim();
+      const sel = state.students.find(s => s.id === state.selectedStudentId);
+      if (!txt) {
+        showToast("補習メッセージを入力してください。");
+        return;
+      }
+      document.getElementById("inst-advice-text").value = "";
+      showToast(`${sel ? sel.name : "教習生"} へ補習指示を送信しました！`);
+    });
+
+    // ==================== INIT ====================
+    window.addEventListener("load", () => {
+      if (typeof lucide !== "undefined") lucide.createIcons();
+      applyLanguageUI();
+      updateGlobalUI();
+      renderQuizQuestion(false);
+      drawHazardFrame();
+      hazardLoop();
+
+      // Support ?tab=... deep linking
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const tab = params.get("tab");
+        if (tab && ["home", "quiz", "hazard", "analytics", "instructor"].includes(tab)) {
+          switchTab(tab);
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
