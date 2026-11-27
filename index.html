@@ -313,6 +313,24 @@
         </div>
       </div>
 
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+        <div class="text-xs font-bold text-slate-500">使い方モード ― 運転中は「聞き流しドライブ」で、画面操作なし・音声だけで進みます</div>
+        <div class="grid grid-cols-3 gap-2" id="quiz-mode-selector">
+          <button data-mode="drive" class="mode-btn flex flex-col items-center gap-0.5 px-2 py-3 rounded-xl border-2 font-bold transition">
+            <span class="text-base sm:text-lg">🚗 聞き流しドライブ</span>
+            <span class="text-[10px] sm:text-[11px] font-semibold opacity-80">声も操作も不要・運転中向け</span>
+          </button>
+          <button data-mode="voice" class="mode-btn flex flex-col items-center gap-0.5 px-2 py-3 rounded-xl border-2 font-bold transition">
+            <span class="text-base sm:text-lg">🎤 音声で回答</span>
+            <span class="text-[10px] sm:text-[11px] font-semibold opacity-80">停車中・ご自宅向け</span>
+          </button>
+          <button data-mode="button" class="mode-btn flex flex-col items-center gap-0.5 px-2 py-3 rounded-xl border-2 font-bold transition">
+            <span class="text-base sm:text-lg">👆 ボタンで回答</span>
+            <span class="text-[10px] sm:text-[11px] font-semibold opacity-80">画面を見て回答</span>
+          </button>
+        </div>
+      </div>
+
       <div class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200 shadow-sm space-y-5">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
@@ -328,7 +346,28 @@
           問題文を読み込んでいます...
         </p>
 
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div id="drive-panel" class="hidden space-y-4">
+          <div class="rounded-2xl bg-slate-900 text-white p-5 text-center space-y-2">
+            <div id="drive-phase" class="text-sm font-bold text-indigo-300">聞き流しドライブ</div>
+            <div id="drive-big-symbol" class="text-7xl font-black leading-none h-20 flex items-center justify-center">🚗</div>
+            <div id="drive-status" class="text-base font-bold leading-relaxed">スタートを押すと、「問題 → 考える時間 → 答えと解説」の順に自動で流れます。画面を見る必要はありません。</div>
+            <div id="drive-count" class="text-xs text-slate-300">聞いた問題：0問</div>
+          </div>
+          <div class="flex items-center justify-center gap-2 text-xs font-semibold text-slate-600">
+            <label for="drive-think-sec">考える時間</label>
+            <select id="drive-think-sec" class="text-xs font-bold bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 text-slate-700">
+              <option value="3">3秒</option>
+              <option value="5" selected>5秒</option>
+              <option value="8">8秒</option>
+              <option value="10">10秒</option>
+            </select>
+            <span>（答えが出るまでの間）</span>
+          </div>
+          <button id="btn-drive-toggle" class="w-full py-5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-2xl font-black shadow-md transition">▶ スタート</button>
+          <p class="text-[11px] text-slate-500 text-center leading-relaxed">運転中はこのモードでお使いください。止めるときは大きな「ストップ」ボタンを1回押すだけです。<br>改訂版 v2（2026-11-28）</p>
+        </div>
+
+        <div id="voice-row" class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <button id="btn-voice-mic" class="w-12 h-12 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shrink-0 transition shadow-md">
               <i data-lucide="mic" class="w-5 h-5"></i>
@@ -343,7 +382,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-4">
+        <div id="answer-grid" class="grid grid-cols-2 gap-4">
           <button id="btn-ans-true" class="py-4 rounded-2xl border-2 border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 font-black text-2xl text-emerald-600 flex flex-col items-center justify-center gap-1 transition">
             <span>○</span>
             <span class="text-xs font-bold text-slate-600" data-i18n="btnTrueLabel">正しい (マル / True)</span>
@@ -379,6 +418,10 @@
 
     <!-- ==================== TAB 3: HAZARD SIMULATOR ==================== -->
     <section id="tab-hazard" class="hidden space-y-4">
+      <div class="rounded-2xl p-4 bg-amber-50 border border-amber-300 text-amber-900 text-sm font-bold flex items-center gap-2">
+        <span class="text-lg">⚠️</span>
+        <span>危険予測シミュレーターは画面を見てタップする教材です。運転中は使わず、停車中・ご自宅でお使いください。運転中は「音声○×クイズ」の聞き流しドライブをどうぞ。</span>
+      </div>
       <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -799,6 +842,8 @@
       ttsRate: 1.25,
       isListening: false,
       handsFreeAuto: true,
+      quizMode: "drive",
+      thinkSec: 5,
       hazardScenarioIdx: 0,
       hazardPlaying: true,
       hazardTick: 0,
@@ -830,6 +875,8 @@
           challengeBank: state.challengeBank,
           ttsEnabled: state.ttsEnabled,
           ttsRate: state.ttsRate,
+          quizMode: state.quizMode,
+          thinkSec: state.thinkSec,
           hazardPassed: state.hazardPassed,
           students: state.students
         }));
@@ -968,6 +1015,10 @@
 
     // ==================== TAB NAVIGATION ====================
     function switchTab(tabName) {
+      if (tabName !== "quiz") {
+        if (typeof driveActive !== "undefined" && driveActive) stopDrive();
+        voiceSession = false;
+      }
       ["home", "quiz", "hazard", "analytics", "instructor"].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
       });
@@ -1026,7 +1077,9 @@
 
       if (autoSpeak) {
         speakText(qText, () => {
-          if (state.handsFreeAuto && !state.answeredCurrent && !state.isListening) {
+          if (state.quizMode === "voice" && state.handsFreeAuto && !state.answeredCurrent && !state.isListening) {
+            voiceSession = true;
+            voiceRetry = 0;
             startVoiceRecognition();
           }
         });
@@ -1059,7 +1112,7 @@
       updateGlobalUI();
 
       const fb = document.getElementById("q-feedback");
-      fb.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-rose-50", "border-rose-200");
+      fb.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-rose-50", "border-rose-200", "bg-indigo-50", "border-indigo-200");
       if (isCorrect) {
         fb.classList.add("bg-emerald-50", "border-emerald-200");
         document.getElementById("fb-icon").textContent = "⭕";
@@ -1145,7 +1198,12 @@
         state.currentCategory = cat;
         state.currentQuestionIdx = 0;
         syncCategoryPillsUI();
-        renderQuizQuestion(true);
+        if (typeof driveActive !== "undefined" && driveActive) {
+          driveToken++;
+          drivePlayQuestion();
+        } else {
+          renderQuizQuestion(true);
+        }
       });
     });
 
@@ -1195,38 +1253,64 @@
     // ==================== VOICE RECOGNITION (iOS SAFARI & MULTILINGUAL) ====================
     let recognition = null;
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    // v2: a voice "session" survives single recognition failures. no-speech /
+    // aborted / network errors retry automatically (max 3), then the answer is
+    // revealed without scoring, so the flow never stalls waiting for a tap.
+    let voiceSession = false;
+    let voiceRetry = 0;
+    let voiceRestartTimer = null;
 
+    function revealAnswerNoScore() {
+      if (state.answeredCurrent) return;
+      const list = getFilteredQuestions();
+      const q = list[state.currentQuestionIdx];
+      state.answeredCurrent = true;
+      const fb = document.getElementById("q-feedback");
+      fb.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-rose-50", "border-rose-200");
+      fb.classList.add("bg-indigo-50", "border-indigo-200");
+      document.getElementById("fb-icon").textContent = q.answer ? "⭕" : "❌";
+      document.getElementById("fb-title").textContent = `聞き取れなかったので答えを発表します：${q.answer ? "○ マル（正しい）" : "× バツ（誤り）"}`;
+      document.getElementById("fb-title").className = "font-extrabold text-base text-indigo-800";
+      const expText = q.explanation[state.lang] || q.explanation.ja;
+      document.getElementById("fb-explanation").textContent = expText;
+      document.getElementById("btn-ans-true").disabled = true;
+      document.getElementById("btn-ans-false").disabled = true;
+      speakText(`答えは、${q.answer ? "マル" : "バツ"}です。` + expText, () => {
+        if (state.quizMode === "voice" && state.handsFreeAuto) {
+          goNextQuestion(true);
+        }
+      });
+    }
+
+    // v2: strict matching. Commands are checked BEFORE answers, and answers
+    // only match short utterances with clear keywords. Loose single-character
+    // patterns (一, に, 1, 2 ...) were removed: they misfired on road noise,
+    // radio speech and phrases like 「もう一回」 (which contains 一).
     function matchVoiceIntent(text) {
-      const t = text.trim().toLowerCase();
-      // Match Japanese (kanji/kana/symbols), English, Vietnamese
-      if (/まる|丸|マル|○|◯|〇|はい|正|ただしい|正解|せいかい|オッケー|ok|1|いち|一|true|yes|correct|đúng/.test(t)) {
-        return "true";
-      }
-      if (/ばつ|バツ|罰|×|✕|✖|✕|いいえ|誤|あやまり|ちがう|違|まちがい|間違|ダメ|だめ|2|に|二|false|no|wrong|sai/.test(t)) {
-        return "false";
-      }
-      if (/つぎ|次|すすむ|進|ネクスト|next|tiếp/.test(t)) {
-        return "next";
-      }
-      if (/まえ|前|もどる|戻|バック|prev|back|trước/.test(t)) {
-        return "prev";
-      }
-      if (/もう一回|もういっかい|くりかえし|繰返|リピート|repeat|lại/.test(t)) {
-        return "repeat";
-      }
-      if (/ストップ|とめて|止めて|おわり|終わり|stop|dừng/.test(t)) {
-        return "stop";
+      const t = (text || "").trim().toLowerCase().replace(/[\s。、,.!！?？]/g, "");
+      if (!t) return null;
+      if (/ストップ|とめて|止めて|おわり|終わり|stop|dừng/.test(t)) return "stop";
+      if (/もう一回|もういっかい|くりかえし|繰り返し|リピート|repeat|lại/.test(t)) return "repeat";
+      if (/^(つぎ|次へ|すすむ|ネクスト|next|tiếp)/.test(t)) return "next";
+      if (/^(まえ|前へ|もどる|戻る|バック|prev|back|trước)/.test(t)) return "prev";
+      // Answers: only when the utterance is short (an actual answer, not chatter)
+      if (t.length <= 8) {
+        if (/^(まる|マル|○|◯|〇|はい|せいかい|正解|ただしい|正しい|オッケー|オーケー|ok|yes|true|đúng)/.test(t)) return "true";
+        if (/^(ばつ|バツ|×|✕|✖|いいえ|ちがう|違う|まちがい|間違い|だめ|ダメ|no|false|sai)/.test(t)) return "false";
       }
       return null;
     }
 
-    function startVoiceRecognition() {
+    function startVoiceRecognition(fromRetry = false) {
       if (!SpeechRec) {
         showToast("お使いのブラウザは音声入力に非対応です（下の○/×ボタンをご利用ください）");
         return;
       }
       if (state.isListening && recognition) {
-        try { recognition.stop(); } catch (e) {}
+        if (!fromRetry) {
+          voiceSession = false;
+          try { recognition.stop(); } catch (e) {}
+        }
         return;
       }
 
@@ -1278,6 +1362,7 @@
               document.getElementById("voice-transcript-box").textContent = `「${bestText}」`;
             }
 
+            if (matchedIntent) voiceRetry = 0;
             if (matchedIntent === "true") {
               handled = true;
               try { recognition.stop(); } catch (e) {}
@@ -1302,6 +1387,7 @@
               speakText(q.text[state.lang] || q.text.ja);
             } else if (matchedIntent === "stop") {
               handled = true;
+              voiceSession = false;
               state.handsFreeAuto = false;
               clearAutoTimers();
               if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
@@ -1316,8 +1402,12 @@
           recognition.onerror = (ev) => {
             const err = ev && ev.error ? ev.error : "";
             if (err === "not-allowed" || err === "service-not-allowed") {
+              voiceSession = false;
               showToast("マイクまたはiPhoneの「設定＞キーボード＞音声入力」をONにしてください。");
               document.getElementById("voice-transcript-box").textContent = "⚠️ 権限/音声入力を確認";
+            } else if (voiceSession && state.quizMode === "voice" && !state.answeredCurrent) {
+              // v2: no toast per failure; onend retries automatically.
+              document.getElementById("voice-transcript-box").textContent = "うまく聞き取れませんでした";
             } else if (err === "no-speech") {
               showToast("声が聴き取れませんでした。もう一度マイクを押して「マル」「バツ」と話してください。");
               document.getElementById("voice-transcript-box").textContent = "無音タイムアウト";
@@ -1332,6 +1422,22 @@
             micBtn.classList.add("bg-indigo-600");
             micBtn.classList.remove("bg-rose-600", "pulse-ring");
             document.getElementById("voice-status-title").textContent = "音声で回答する（「マル」または「バツ」）";
+            // v2: keep the session alive across single-shot recognition ends.
+            if (voiceSession && state.quizMode === "voice" && !state.answeredCurrent && !handled) {
+              if (voiceRetry < 3) {
+                voiceRetry++;
+                document.getElementById("voice-status-title").textContent = `もう一度どうぞ（自動リトライ ${voiceRetry}/3）「マル」「バツ」`;
+                if (voiceRestartTimer) clearTimeout(voiceRestartTimer);
+                voiceRestartTimer = setTimeout(() => {
+                  if (voiceSession && state.quizMode === "voice" && !state.answeredCurrent && !state.isListening) {
+                    startVoiceRecognition(true);
+                  }
+                }, 900);
+              } else {
+                voiceSession = false;
+                revealAnswerNoScore();
+              }
+            }
           };
 
           recognition.start();
@@ -1341,7 +1447,174 @@
       }, 150);
     }
 
-    document.getElementById("btn-voice-mic").addEventListener("click", startVoiceRecognition);
+    document.getElementById("btn-voice-mic").addEventListener("click", () => {
+      if (!state.isListening) {
+        voiceSession = true;
+        voiceRetry = 0;
+      }
+      startVoiceRecognition();
+    });
+
+    // ==================== DRIVE (LISTEN-ONLY) MODE v2 ====================
+    // For driving: no voice input, no taps. Question -> think time -> answer
+    // and explanation, all spoken, advancing automatically. One big button
+    // starts/stops. A session token guards every async step so a stop press
+    // can never be overridden by a late TTS/timer callback.
+    let driveActive = false;
+    let driveToken = 0;
+    let driveTimer = null;
+    let driveListened = 0;
+    let wakeLock = null;
+
+    async function acquireWakeLock() {
+      try {
+        if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen");
+      } catch (e) {}
+    }
+    function releaseWakeLock() {
+      try { if (wakeLock) wakeLock.release(); } catch (e) {}
+      wakeLock = null;
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && driveActive) acquireWakeLock();
+    });
+
+    function setDrivePhase(phase, symbol, status) {
+      document.getElementById("drive-phase").textContent = phase;
+      document.getElementById("drive-big-symbol").textContent = symbol;
+      document.getElementById("drive-status").textContent = status;
+    }
+    function updateDriveButton() {
+      const btn = document.getElementById("btn-drive-toggle");
+      if (driveActive) {
+        btn.textContent = "⏹ ストップ";
+        btn.className = "w-full py-5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-2xl font-black shadow-md transition";
+      } else {
+        btn.textContent = "▶ スタート";
+        btn.className = "w-full py-5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-2xl font-black shadow-md transition";
+      }
+    }
+
+    function stopDrive() {
+      driveActive = false;
+      driveToken++;
+      if (driveTimer) { clearTimeout(driveTimer); driveTimer = null; }
+      clearAutoTimers();
+      if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      releaseWakeLock();
+      updateDriveButton();
+      setDrivePhase("聞き流しドライブ", "🚗", "止まっています。スタートを押すと、表示中のカテゴリーの最初から流れます。");
+    }
+
+    function startDrive() {
+      if (!state.ttsEnabled) {
+        state.ttsEnabled = true;
+        saveState();
+        updateGlobalUI();
+      }
+      driveActive = true;
+      driveToken++;
+      driveListened = 0;
+      state.currentQuestionIdx = 0;
+      document.getElementById("drive-count").textContent = "聞いた問題：0問";
+      acquireWakeLock();
+      updateDriveButton();
+      drivePlayQuestion();
+    }
+
+    function drivePlayQuestion() {
+      if (!driveActive) return;
+      const tok = driveToken;
+      renderQuizQuestion(false);
+      const list = getFilteredQuestions();
+      const q = list[state.currentQuestionIdx];
+      setDrivePhase(`第${state.currentQuestionIdx + 1}問 / 全${list.length}問`, "🎧", "問題を読み上げています…聞き終わったら、考える時間に入ります。");
+      speakText(`第${state.currentQuestionIdx + 1}問。` + (q.text[state.lang] || q.text.ja), () => {
+        if (!driveActive || tok !== driveToken) return;
+        setDrivePhase("考える時間です", "🤔", `頭の中でマルかバツか考えてください。あと${state.thinkSec}秒で答えを発表します。`);
+        driveTimer = setTimeout(() => {
+          if (!driveActive || tok !== driveToken) return;
+          driveReveal();
+        }, state.thinkSec * 1000);
+      });
+    }
+
+    function driveReveal() {
+      if (!driveActive) return;
+      const tok = driveToken;
+      const list = getFilteredQuestions();
+      const q = list[state.currentQuestionIdx];
+      driveListened++;
+      document.getElementById("drive-count").textContent = `聞いた問題：${driveListened}問`;
+      setDrivePhase("答え合わせ", q.answer ? "⭕" : "❌", `答えは ${q.answer ? "○ マル" : "× バツ"} です。解説を読み上げています…`);
+      const fb = document.getElementById("q-feedback");
+      fb.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-rose-50", "border-rose-200");
+      fb.classList.add("bg-indigo-50", "border-indigo-200");
+      document.getElementById("fb-icon").textContent = q.answer ? "⭕" : "❌";
+      document.getElementById("fb-title").textContent = `答え：${q.answer ? "○ マル（正しい）" : "× バツ（誤り）"}`;
+      document.getElementById("fb-title").className = "font-extrabold text-base text-indigo-800";
+      const expText = q.explanation[state.lang] || q.explanation.ja;
+      document.getElementById("fb-explanation").textContent = expText;
+      speakText(`答えは、${q.answer ? "マル" : "バツ"}です。` + expText, () => {
+        if (!driveActive || tok !== driveToken) return;
+        driveTimer = setTimeout(() => {
+          if (!driveActive || tok !== driveToken) return;
+          if (state.currentQuestionIdx + 1 < list.length) {
+            state.currentQuestionIdx++;
+            drivePlayQuestion();
+          } else {
+            driveFinish();
+          }
+        }, 1400);
+      });
+    }
+
+    function driveFinish() {
+      const total = driveListened;
+      driveActive = false;
+      driveToken++;
+      releaseWakeLock();
+      updateDriveButton();
+      setDrivePhase("お疲れさまでした", "🏁", `全${total}問を聞き終わりました。もう一度聞くときはスタートを押してください。`);
+      speakText(`これで全${total}問が終わりました。お疲れさまでした。`, null);
+    }
+
+    // ==================== QUIZ MODE SWITCHING v2 ====================
+    function applyQuizMode() {
+      const mode = state.quizMode;
+      document.querySelectorAll(".mode-btn").forEach(b => {
+        const active = b.dataset.mode === mode;
+        b.className = "mode-btn flex flex-col items-center gap-0.5 px-2 py-3 rounded-xl border-2 font-bold transition " +
+          (active ? "border-indigo-600 bg-indigo-600 text-white shadow-md" : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100");
+      });
+      document.getElementById("drive-panel").classList.toggle("hidden", mode !== "drive");
+      document.getElementById("voice-row").classList.toggle("hidden", mode !== "voice");
+      document.getElementById("answer-grid").classList.toggle("hidden", mode === "drive");
+      document.getElementById("btn-handsfree-toggle").style.display = mode === "voice" ? "" : "none";
+      if (mode !== "drive" && driveActive) stopDrive();
+      if (mode !== "voice") {
+        voiceSession = false;
+        if (voiceRestartTimer) { clearTimeout(voiceRestartTimer); voiceRestartTimer = null; }
+        if (state.isListening && recognition) { try { recognition.stop(); } catch (e) {} }
+      }
+    }
+
+    document.querySelectorAll(".mode-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        state.quizMode = b.dataset.mode;
+        saveState();
+        applyQuizMode();
+        renderQuizQuestion(false);
+      });
+    });
+    document.getElementById("btn-drive-toggle").addEventListener("click", () => {
+      if (driveActive) stopDrive();
+      else startDrive();
+    });
+    document.getElementById("drive-think-sec").addEventListener("change", (e) => {
+      state.thinkSec = parseInt(e.target.value, 10) || 5;
+      saveState();
+    });
 
     // ==================== HAZARD SIMULATOR (CANVAS) ====================
     const hCanvas = document.getElementById("hazard-canvas");
@@ -1791,6 +2064,8 @@
       if (typeof lucide !== "undefined") lucide.createIcons();
       applyLanguageUI();
       updateGlobalUI();
+      document.getElementById("drive-think-sec").value = String(state.thinkSec || 5);
+      applyQuizMode();
       renderQuizQuestion(false);
       drawHazardFrame();
       hazardLoop();
