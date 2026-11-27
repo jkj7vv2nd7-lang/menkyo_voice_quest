@@ -1,0 +1,23 @@
+{
+  "name": "メンキョ・ボイスクエスト",
+  "short_name": "メンキョQuest",
+  "description": "普通・二種・原付 36問網羅｜2025-2026最新法改正・音声対話×危険予測 運転免許学習アプリ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

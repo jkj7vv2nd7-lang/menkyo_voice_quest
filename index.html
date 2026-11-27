@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>メンキョ・ボイスクエスト | 普通・二種・原付×多言語×指導員連携</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="メンキョQuest" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -292,7 +299,11 @@
           <button data-cat="challenge" class="cat-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">苦手 (<span id="tab-challenge-count">0</span>)</button>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="btn-handsfree-toggle" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition" title="解説後に自動で次の問題へ進みマイク待機します">
+            <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+            <span id="label-handsfree">連続ドライブ: ON</span>
+          </button>
           <label class="text-xs font-semibold text-slate-500" data-i18n="ttsRateLabel">読上速度</label>
           <select id="tts-rate" class="text-xs font-bold bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 text-slate-700">
             <option value="1.0">1.0x</option>
@@ -324,10 +335,10 @@
             </button>
             <div>
               <div class="text-xs font-bold text-slate-800" id="voice-status-title">音声で回答する（「マル」または「バツ」）</div>
-              <div class="text-[11px] text-slate-500" id="voice-status-sub">マイクボタンを押して発話。英語(True/False)・ベトナム語(Đúng/Sai)にも対応。</div>
+              <div class="text-[11px] text-slate-500" id="voice-status-sub">「マル/バツ」→解説後自動で次へ。「前へ」「次へ」「もう一回」「ストップ」も声で操作OK！</div>
             </div>
           </div>
-          <div id="voice-transcript-box" class="text-xs font-mono bg-white border border-slate-200 px-3 py-1.5 rounded-lg text-slate-600 hidden sm:block min-w-[140px] text-center">
+          <div id="voice-transcript-box" class="text-xs font-mono bg-white border border-slate-200 px-3 py-1.5 rounded-lg text-slate-600 w-full sm:w-auto min-w-[160px] text-center">
             待機中...
           </div>
         </div>
@@ -354,7 +365,10 @@
             </button>
           </div>
           <p id="fb-explanation" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
-          <div class="pt-1 flex justify-end">
+          <div class="pt-1 flex items-center justify-between gap-2">
+            <button id="btn-prev-question" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> <span>前の問題</span>
+            </button>
             <button id="btn-next-question" class="bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl flex items-center gap-1.5 transition">
               <span data-i18n="btnNextQ">次の問題へ</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
@@ -784,6 +798,7 @@
       ttsEnabled: true,
       ttsRate: 1.25,
       isListening: false,
+      handsFreeAuto: true,
       hazardScenarioIdx: 0,
       hazardPlaying: true,
       hazardTick: 0,
@@ -855,15 +870,34 @@
       return "ja-JP";
     }
 
-    function speakText(text) {
-      if (!state.ttsEnabled || !("speechSynthesis" in window)) return;
+    let autoAdvanceTimer = null;
+    function clearAutoTimers() {
+      if (autoAdvanceTimer) {
+        clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = null;
+      }
+    }
+
+    function speakText(text, onEndCallback = null) {
+      clearAutoTimers();
+      if (!state.ttsEnabled || !("speechSynthesis" in window)) {
+        if (onEndCallback) autoAdvanceTimer = setTimeout(onEndCallback, 1200);
+        return;
+      }
       try {
         window.speechSynthesis.cancel();
         const uttr = new SpeechSynthesisUtterance(text);
         uttr.lang = getSpeechLang();
         uttr.rate = state.ttsRate;
+        if (onEndCallback) {
+          uttr.onend = () => {
+            autoAdvanceTimer = setTimeout(onEndCallback, 900);
+          };
+        }
         window.speechSynthesis.speak(uttr);
-      } catch (e) {}
+      } catch (e) {
+        if (onEndCallback) autoAdvanceTimer = setTimeout(onEndCallback, 1200);
+      }
     }
 
     function applyLanguageUI() {
@@ -990,7 +1024,13 @@
       document.getElementById("btn-ans-true").classList.remove("ring-2", "ring-emerald-500", "bg-emerald-50", "opacity-50");
       document.getElementById("btn-ans-false").classList.remove("ring-2", "ring-rose-500", "bg-rose-50", "opacity-50");
 
-      if (autoSpeak) speakText(qText);
+      if (autoSpeak) {
+        speakText(qText, () => {
+          if (state.handsFreeAuto && !state.answeredCurrent && !state.isListening) {
+            startVoiceRecognition();
+          }
+        });
+      }
     }
 
     function submitQuizAnswer(userAns) {
@@ -1044,14 +1084,46 @@
         document.getElementById("btn-ans-true").classList.add("opacity-50");
       }
 
-      speakText(expText);
+      speakText(expText, () => {
+        if (state.handsFreeAuto && state.answeredCurrent) {
+          goNextQuestion(true);
+        }
+      });
     }
 
     document.getElementById("btn-ans-true").addEventListener("click", () => submitQuizAnswer(true));
     document.getElementById("btn-ans-false").addEventListener("click", () => submitQuizAnswer(false));
-    document.getElementById("btn-next-question").addEventListener("click", () => {
-      state.currentQuestionIdx += 1;
-      renderQuizQuestion(true);
+    function goNextQuestion(autoSpeak = true) {
+      clearAutoTimers();
+      const list = getFilteredQuestions();
+      state.currentQuestionIdx = (state.currentQuestionIdx + 1) % list.length;
+      renderQuizQuestion(autoSpeak);
+    }
+
+    function goPrevQuestion(autoSpeak = true) {
+      clearAutoTimers();
+      const list = getFilteredQuestions();
+      state.currentQuestionIdx = (state.currentQuestionIdx - 1 + list.length) % list.length;
+      renderQuizQuestion(autoSpeak);
+    }
+
+    document.getElementById("btn-next-question").addEventListener("click", () => goNextQuestion(true));
+    document.getElementById("btn-prev-question").addEventListener("click", () => goPrevQuestion(true));
+
+    document.getElementById("btn-handsfree-toggle").addEventListener("click", () => {
+      state.handsFreeAuto = !state.handsFreeAuto;
+      clearAutoTimers();
+      const btn = document.getElementById("btn-handsfree-toggle");
+      const lbl = document.getElementById("label-handsfree");
+      if (state.handsFreeAuto) {
+        btn.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition";
+        lbl.textContent = "連続ドライブ: ON";
+        showToast("連続ドライブモードON：解説後に自動で次の問題へ進みます");
+      } else {
+        btn.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-slate-100 text-slate-600 hover:bg-slate-200 transition";
+        lbl.textContent = "連続ドライブ: OFF";
+        showToast("連続ドライブモードOFF：手動で次の問題へ進みます");
+      }
     });
     document.getElementById("btn-read-question").addEventListener("click", () => {
       const list = getFilteredQuestions();
@@ -1120,68 +1192,156 @@
       saveState();
     });
 
-    // ==================== VOICE RECOGNITION (MULTILINGUAL) ====================
+    // ==================== VOICE RECOGNITION (iOS SAFARI & MULTILINGUAL) ====================
     let recognition = null;
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-    document.getElementById("btn-voice-mic").addEventListener("click", () => {
+    function matchVoiceIntent(text) {
+      const t = text.trim().toLowerCase();
+      // Match Japanese (kanji/kana/symbols), English, Vietnamese
+      if (/まる|丸|マル|○|◯|〇|はい|正|ただしい|正解|せいかい|オッケー|ok|1|いち|一|true|yes|correct|đúng/.test(t)) {
+        return "true";
+      }
+      if (/ばつ|バツ|罰|×|✕|✖|✕|いいえ|誤|あやまり|ちがう|違|まちがい|間違|ダメ|だめ|2|に|二|false|no|wrong|sai/.test(t)) {
+        return "false";
+      }
+      if (/つぎ|次|すすむ|進|ネクスト|next|tiếp/.test(t)) {
+        return "next";
+      }
+      if (/まえ|前|もどる|戻|バック|prev|back|trước/.test(t)) {
+        return "prev";
+      }
+      if (/もう一回|もういっかい|くりかえし|繰返|リピート|repeat|lại/.test(t)) {
+        return "repeat";
+      }
+      if (/ストップ|とめて|止めて|おわり|終わり|stop|dừng/.test(t)) {
+        return "stop";
+      }
+      return null;
+    }
+
+    function startVoiceRecognition() {
       if (!SpeechRec) {
         showToast("お使いのブラウザは音声入力に非対応です（下の○/×ボタンをご利用ください）");
         return;
       }
       if (state.isListening && recognition) {
-        recognition.stop();
+        try { recognition.stop(); } catch (e) {}
         return;
       }
-      try {
-        recognition = new SpeechRec();
-        recognition.lang = getSpeechLang();
-        recognition.interimResults = false;
-        recognition.maxAlternatives = 3;
 
-        recognition.onstart = () => {
-          state.isListening = true;
-          const micBtn = document.getElementById("btn-voice-mic");
-          micBtn.classList.remove("bg-indigo-600");
-          micBtn.classList.add("bg-rose-600", "pulse-ring");
-          document.getElementById("voice-status-title").textContent = "聴き取り中…「マル/バツ」「True/False」「Đúng/Sai」";
-          document.getElementById("voice-transcript-box").textContent = "🎤 Listening...";
-        };
-
-        recognition.onresult = (event) => {
-          const transcript = event.results[0][0].transcript.trim().toLowerCase();
-          document.getElementById("voice-transcript-box").textContent = `「${transcript}」`;
-          if (/まる|丸|マル|はい|正|ただしい|true|yes|correct|đúng|1/.test(transcript)) {
-            submitQuizAnswer(true);
-          } else if (/ばつ|バツ|×|いいえ|誤|ちがう|まちがい|false|no|wrong|sai|2/.test(transcript)) {
-            submitQuizAnswer(false);
-          } else if (/つぎ|次|next|tiếp/.test(transcript)) {
-            if (state.answeredCurrent) {
-              state.currentQuestionIdx += 1;
-              renderQuizQuestion(true);
-            }
-          } else {
-            showToast(`「${transcript}」と認識しました。「マル/True/Đúng」または「バツ/False/Sai」と話してください。`);
-          }
-        };
-
-        recognition.onerror = () => {
-          showToast("音声を認識できませんでした。ボタンまたは再度マイクをお試しください。");
-        };
-
-        recognition.onend = () => {
-          state.isListening = false;
-          const micBtn = document.getElementById("btn-voice-mic");
-          micBtn.classList.add("bg-indigo-600");
-          micBtn.classList.remove("bg-rose-600", "pulse-ring");
-          document.getElementById("voice-status-title").textContent = "音声で回答する（「マル」または「バツ」）";
-        };
-
-        recognition.start();
-      } catch (err) {
-        showToast("マイクの起動に失敗しました。ブラウザの権限設定をご確認ください。");
+      // iOS Safari fix: stop TTS playback before starting microphone so audio session unlocks
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
       }
-    });
+
+      setTimeout(() => {
+        try {
+          recognition = new SpeechRec();
+          recognition.lang = getSpeechLang();
+          recognition.interimResults = true;
+          recognition.continuous = false;
+          recognition.maxAlternatives = 5;
+
+          let handled = false;
+
+          recognition.onstart = () => {
+            state.isListening = true;
+            const micBtn = document.getElementById("btn-voice-mic");
+            micBtn.classList.remove("bg-indigo-600");
+            micBtn.classList.add("bg-rose-600", "pulse-ring");
+            document.getElementById("voice-status-title").textContent = "聴き取り中…「マル」「バツ」と話してください";
+            document.getElementById("voice-transcript-box").textContent = "🎤 聴き取り中...";
+          };
+
+          recognition.onresult = (event) => {
+            if (handled) return;
+            let bestText = "";
+            let matchedIntent = null;
+
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+              const res = event.results[i];
+              for (let j = 0; j < res.length; j++) {
+                const candidate = res[j].transcript.trim();
+                if (!bestText) bestText = candidate;
+                const intent = matchVoiceIntent(candidate);
+                if (intent) {
+                  matchedIntent = intent;
+                  bestText = candidate;
+                  break;
+                }
+              }
+              if (matchedIntent) break;
+            }
+
+            if (bestText) {
+              document.getElementById("voice-transcript-box").textContent = `「${bestText}」`;
+            }
+
+            if (matchedIntent === "true") {
+              handled = true;
+              try { recognition.stop(); } catch (e) {}
+              submitQuizAnswer(true);
+            } else if (matchedIntent === "false") {
+              handled = true;
+              try { recognition.stop(); } catch (e) {}
+              submitQuizAnswer(false);
+            } else if (matchedIntent === "next") {
+              handled = true;
+              try { recognition.stop(); } catch (e) {}
+              goNextQuestion(true);
+            } else if (matchedIntent === "prev") {
+              handled = true;
+              try { recognition.stop(); } catch (e) {}
+              goPrevQuestion(true);
+            } else if (matchedIntent === "repeat") {
+              handled = true;
+              try { recognition.stop(); } catch (e) {}
+              const list = getFilteredQuestions();
+              const q = list[state.currentQuestionIdx];
+              speakText(q.text[state.lang] || q.text.ja);
+            } else if (matchedIntent === "stop") {
+              handled = true;
+              state.handsFreeAuto = false;
+              clearAutoTimers();
+              if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+              try { recognition.stop(); } catch (e) {}
+              document.getElementById("label-handsfree").textContent = "連続ドライブ: OFF";
+              showToast("音声連続モードを一時停止しました");
+            } else if (event.results[event.results.length - 1].isFinal && bestText) {
+              showToast(`「${bestText}」と認識しました。「マル」または「バツ」と話してください。`);
+            }
+          };
+
+          recognition.onerror = (ev) => {
+            const err = ev && ev.error ? ev.error : "";
+            if (err === "not-allowed" || err === "service-not-allowed") {
+              showToast("マイクまたはiPhoneの「設定＞キーボード＞音声入力」をONにしてください。");
+              document.getElementById("voice-transcript-box").textContent = "⚠️ 権限/音声入力を確認";
+            } else if (err === "no-speech") {
+              showToast("声が聴き取れませんでした。もう一度マイクを押して「マル」「バツ」と話してください。");
+              document.getElementById("voice-transcript-box").textContent = "無音タイムアウト";
+            } else {
+              showToast(`音声認識エラー(${err || "unknown"})。もう一度お試しください。`);
+            }
+          };
+
+          recognition.onend = () => {
+            state.isListening = false;
+            const micBtn = document.getElementById("btn-voice-mic");
+            micBtn.classList.add("bg-indigo-600");
+            micBtn.classList.remove("bg-rose-600", "pulse-ring");
+            document.getElementById("voice-status-title").textContent = "音声で回答する（「マル」または「バツ」）";
+          };
+
+          recognition.start();
+        } catch (err) {
+          showToast("マイクの起動に失敗しました。Safariのマイク権限をご確認ください。");
+        }
+      }, 150);
+    }
+
+    document.getElementById("btn-voice-mic").addEventListener("click", startVoiceRecognition);
 
     // ==================== HAZARD SIMULATOR (CANVAS) ====================
     const hCanvas = document.getElementById("hazard-canvas");
