@@ -45,7 +45,7 @@
         </div>
         <div class="truncate">
           <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 truncate" data-i18n="appTitle">メンキョ・ボイスクエスト</h1>
-          <p class="text-[11px] text-slate-500 font-medium hidden sm:block" data-i18n="appSubtitle">普通・二種・原付 36問網羅｜2025-2026最新法改正・教習所連携</p>
+          <p class="text-[11px] text-slate-500 font-medium hidden sm:block" data-i18n="appSubtitle">普通・二種・原付 56問網羅｜2025-2026最新法改正・教習所連携</p>
         </div>
       </div>
 
@@ -83,7 +83,7 @@
         <i data-lucide="layout-dashboard" class="w-4 h-4"></i> <span data-i18n="tabHome">ホーム</span>
       </button>
       <button data-tab="quiz" class="nav-tab flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
-        <i data-lucide="mic" class="w-4 h-4"></i> <span data-i18n="tabQuiz">音声○×クイズ (36問)</span>
+        <i data-lucide="mic" class="w-4 h-4"></i> <span data-i18n="tabQuiz">音声○×クイズ (56問)</span>
       </button>
       <button data-tab="hazard" class="nav-tab flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
         <i data-lucide="alert-triangle" class="w-4 h-4"></i> <span data-i18n="tabHazard">危険予測シミュレーター</span>
@@ -188,7 +188,7 @@
               <i data-lucide="car" class="w-5 h-5"></i>
             </div>
             <div class="font-bold text-sm text-slate-900">普通自動車（仮免・本免）</div>
-            <div class="text-xs text-slate-500 mt-1">ひっかけ頻出・標識・停止距離など厳選10問</div>
+            <div class="text-xs text-slate-500 mt-1">仮免・本免ひっかけ・標識・高速・積載など厳選30問</div>
           </button>
 
           <button data-launch="class2" class="launcher-btn text-left bg-white hover:border-purple-400 border border-slate-200 rounded-xl p-4 transition shadow-sm group">
@@ -291,9 +291,9 @@
     <section id="tab-quiz" class="hidden space-y-4">
       <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-1.5" id="quiz-category-pills">
-          <button data-cat="all" class="cat-pill px-3 py-1.5 rounded-full text-xs font-bold bg-indigo-600 text-white">すべて (36)</button>
+          <button data-cat="all" class="cat-pill px-3 py-1.5 rounded-full text-xs font-bold bg-indigo-600 text-white">すべて (56)</button>
           <button data-cat="law2026" class="cat-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">2025-2026法改正 (6)</button>
-          <button data-cat="regular" class="cat-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">普通免許 (10)</button>
+          <button data-cat="regular" class="cat-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">普通免許 (30)</button>
           <button data-cat="class2" class="cat-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">二種免許 (10)</button>
           <button data-cat="moped" class="cat-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">原付免許 (10)</button>
           <button data-cat="challenge" class="cat-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">苦手 (<span id="tab-challenge-count">0</span>)</button>
@@ -313,24 +313,6 @@
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
-        <div class="text-xs font-bold text-slate-500">使い方モード ― 運転中は「聞き流しドライブ」で、画面操作なし・音声だけで進みます</div>
-        <div class="grid grid-cols-3 gap-2" id="quiz-mode-selector">
-          <button data-mode="drive" class="mode-btn flex flex-col items-center gap-0.5 px-2 py-3 rounded-xl border-2 font-bold transition">
-            <span class="text-base sm:text-lg">🚗 聞き流しドライブ</span>
-            <span class="text-[10px] sm:text-[11px] font-semibold opacity-80">声も操作も不要・運転中向け</span>
-          </button>
-          <button data-mode="voice" class="mode-btn flex flex-col items-center gap-0.5 px-2 py-3 rounded-xl border-2 font-bold transition">
-            <span class="text-base sm:text-lg">🎤 音声で回答</span>
-            <span class="text-[10px] sm:text-[11px] font-semibold opacity-80">停車中・ご自宅向け</span>
-          </button>
-          <button data-mode="button" class="mode-btn flex flex-col items-center gap-0.5 px-2 py-3 rounded-xl border-2 font-bold transition">
-            <span class="text-base sm:text-lg">👆 ボタンで回答</span>
-            <span class="text-[10px] sm:text-[11px] font-semibold opacity-80">画面を見て回答</span>
-          </button>
-        </div>
-      </div>
-
       <div class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200 shadow-sm space-y-5">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
@@ -346,28 +328,7 @@
           問題文を読み込んでいます...
         </p>
 
-        <div id="drive-panel" class="hidden space-y-4">
-          <div class="rounded-2xl bg-slate-900 text-white p-5 text-center space-y-2">
-            <div id="drive-phase" class="text-sm font-bold text-indigo-300">聞き流しドライブ</div>
-            <div id="drive-big-symbol" class="text-7xl font-black leading-none h-20 flex items-center justify-center">🚗</div>
-            <div id="drive-status" class="text-base font-bold leading-relaxed">スタートを押すと、「問題 → 考える時間 → 答えと解説」の順に自動で流れます。画面を見る必要はありません。</div>
-            <div id="drive-count" class="text-xs text-slate-300">聞いた問題：0問</div>
-          </div>
-          <div class="flex items-center justify-center gap-2 text-xs font-semibold text-slate-600">
-            <label for="drive-think-sec">考える時間</label>
-            <select id="drive-think-sec" class="text-xs font-bold bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 text-slate-700">
-              <option value="3">3秒</option>
-              <option value="5" selected>5秒</option>
-              <option value="8">8秒</option>
-              <option value="10">10秒</option>
-            </select>
-            <span>（答えが出るまでの間）</span>
-          </div>
-          <button id="btn-drive-toggle" class="w-full py-5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-2xl font-black shadow-md transition">▶ スタート</button>
-          <p class="text-[11px] text-slate-500 text-center leading-relaxed">運転中はこのモードでお使いください。止めるときは大きな「ストップ」ボタンを1回押すだけです。<br>改訂版 v2（2026-11-28）</p>
-        </div>
-
-        <div id="voice-row" class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <button id="btn-voice-mic" class="w-12 h-12 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shrink-0 transition shadow-md">
               <i data-lucide="mic" class="w-5 h-5"></i>
@@ -382,7 +343,7 @@
           </div>
         </div>
 
-        <div id="answer-grid" class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-2 gap-4">
           <button id="btn-ans-true" class="py-4 rounded-2xl border-2 border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 font-black text-2xl text-emerald-600 flex flex-col items-center justify-center gap-1 transition">
             <span>○</span>
             <span class="text-xs font-bold text-slate-600" data-i18n="btnTrueLabel">正しい (マル / True)</span>
@@ -418,10 +379,6 @@
 
     <!-- ==================== TAB 3: HAZARD SIMULATOR ==================== -->
     <section id="tab-hazard" class="hidden space-y-4">
-      <div class="rounded-2xl p-4 bg-amber-50 border border-amber-300 text-amber-900 text-sm font-bold flex items-center gap-2">
-        <span class="text-lg">⚠️</span>
-        <span>危険予測シミュレーターは画面を見てタップする教材です。運転中は使わず、停車中・ご自宅でお使いください。運転中は「音声○×クイズ」の聞き流しドライブをどうぞ。</span>
-      </div>
       <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -662,10 +619,10 @@
     const UI_I18N = {
       ja: {
         appTitle: "メンキョ・ボイスクエスト",
-        appSubtitle: "普通・二種・原付 36問網羅｜2025-2026最新法改正・教習所連携",
+        appSubtitle: "普通・二種・原付 56問網羅｜2025-2026最新法改正・教習所連携",
         passRateLabel: "合格率",
         tabHome: "ホーム",
-        tabQuiz: "音声○×クイズ (36問)",
+        tabQuiz: "音声○×クイズ (56問)",
         tabHazard: "危険予測シミュレーター",
         tabAnalytics: "分析・2026法改正",
         tabInstructor: "指導員ダッシュボード",
@@ -689,10 +646,10 @@
       },
       en: {
         appTitle: "Menkyo Voice Quest",
-        appSubtitle: "Regular, Class 2 & Moped (36 Qs) | 2025-2026 Laws & School Sync",
+        appSubtitle: "Regular, Class 2 & Moped (56 Qs) | 2025-2026 Laws & School Sync",
         passRateLabel: "Pass Est.",
         tabHome: "Home",
-        tabQuiz: "Voice Quiz (36)",
+        tabQuiz: "Voice Quiz (56)",
         tabHazard: "Hazard Sim",
         tabAnalytics: "Analytics & Laws",
         tabInstructor: "Instructor Hub",
@@ -716,10 +673,10 @@
       },
       vi: {
         appTitle: "Menkyo Voice Quest",
-        appSubtitle: "Bằng thường, Hạng 2 & Xe máy 50cc (36 câu) | Liên kết trường lái",
+        appSubtitle: "Bằng thường, Hạng 2 & Xe máy 50cc (56 câu) | Liên kết trường lái",
         passRateLabel: "Tỷ lệ đỗ",
         tabHome: "Trang chủ",
-        tabQuiz: "Trắc nghiệm giọng nói (36)",
+        tabQuiz: "Trắc nghiệm giọng nói (56)",
         tabHazard: "Mô phỏng nguy hiểm",
         tabAnalytics: "Phân tích & Luật 2026",
         tabInstructor: "Bảng điều khiển GV",
@@ -761,6 +718,26 @@
       { id: "r8", category: "regular", badge: "普通・徐行", text: { ja: "上り坂の頂上付近やこう配の急な下り坂では、見通しが悪く危険なため徐行しなければならない。", en: "You must slow down (crawl speed) near the top of an uphill slope and on steep downhill slopes due to poor visibility and danger.", vi: "Phải giảm tốc độ đi chậm (Joko) tại gần đỉnh dốc lên và trên đoạn đường xuống dốc đứng." }, answer: true, explanation: { ja: "正解はマルです。上り坂の頂上付近とこう配の急な下り坂は法定の徐行場所です（※上り坂の途中ではなく「頂上付近」である点に注意）。", en: "True. Near the crest of an uphill slope and on steep downhill slopes are statutory slow-down zones.", vi: "Đúng. Gần đỉnh dốc lên và đường xuống dốc gắt là những nơi bắt buộc đi chậm theo luật." } },
       { id: "r9", category: "regular", badge: "普通・安全地帯", text: { ja: "安全地帯のそばを通過するときは、安全地帯に歩行者がいるいないにかかわらず、常に徐行しなければならない。", en: "When passing a safety zone (tram island), you must always slow down regardless of whether pedestrians are present.", vi: "Khi đi qua khu vực đảo an toàn (Anzen-chitai), luôn phải giảm tốc độ đi chậm bất kể có người đi bộ hay không." }, answer: false, explanation: { ja: "正解はバツです。安全地帯のそばを通過するときに徐行が必要なのは「歩行者がいるとき」です。歩行者がいないときはそのままの速度で通過できます。", en: "False. You must slow down when passing a safety zone ONLY when pedestrians are present.", vi: "Sai. Chỉ bắt buộc đi chậm khi có người đi bộ đang ở trên đảo an toàn." } },
       { id: "r10", category: "regular", badge: "普通・高速道路", text: { ja: "高速自動車国道の本線車道において、標識や標示で速度指定がない場合、普通乗用車の最低速度は時速50キロメートルである。", en: "On the main lanes of a national expressway without speed signs, the minimum speed for regular passenger cars is 50 km/h.", vi: "Trên làn đường chính của đường cao tốc quốc gia không có biển báo tốc độ, tốc độ tối thiểu của ô tô con là 50 km/h." }, answer: true, explanation: { ja: "正解はマルです。高速自動車国道の本線車道では最高速度100km/h（普通車）、最低速度50km/hです。", en: "True. Statutory expressway limits for regular passenger cars are 100 km/h max and 50 km/h min.", vi: "Đúng. Tốc độ tối đa là 100 km/h và tối thiểu là 50 km/h trên đường cao tốc." } },
+      { id: "r11", category: "regular", badge: "普通・点滅信号", text: { ja: "赤色の灯火の点滅信号に対面するとき、車は停止位置で一時停止しなければならないが、歩行者は他の交通に注意して進むことができる。", en: "At a flashing red light, vehicles must make a complete stop at the stop line, while pedestrians may proceed carefully watching other traffic.", vi: "Khi gặp đèn đỏ nhấp nháy, xe phải dừng hẳn tại vạch dừng, còn người đi bộ có thể đi tiếp nếu chú ý giao thông xung quanh." }, answer: true, explanation: { ja: "正解はマルです。赤の点滅は車は「一時停止」、歩行者は「他の交通に注意して進行可」です。黄色の点滅はどちらも「他の交通に注意して進行可」となります。", en: "True. Flashing red means vehicles must stop, while pedestrians may proceed with caution.", vi: "Đúng. Đèn đỏ nhấp nháy yêu cầu xe phải dừng hẳn, còn người đi bộ được đi khi chú ý an toàn." } },
+      { id: "r12", category: "regular", badge: "普通・矢印信号", text: { ja: "黄色の灯火の矢印信号が点灯しているとき、路面電車だけでなく普通自動車や原動機付自転車もその矢印の方向に進むことができる。", en: "When a yellow arrow traffic signal is lit, not only trams but also regular cars and mopeds may proceed in the direction of the arrow.", vi: "Khi đèn mũi tên màu vàng bật sáng, không chỉ tàu điện mà cả ô tô thường và xe gắn máy cũng được đi theo hướng mũi tên." }, answer: false, explanation: { ja: "正解はバツです。黄色の矢印信号は「路面電車のみ」に対する信号です。自動車や原付は「青色の矢印信号」に従って進みます。", en: "False. Yellow arrow signals apply ONLY to trams (streetcars). Cars and mopeds follow green arrow signals.", vi: "Sai. Đèn mũi tên màu vàng chỉ dành riêng cho tàu điện (Romen-densha). Ô tô và xe máy đi theo mũi tên màu xanh." } },
+      { id: "r13", category: "regular", badge: "普通・踏切", text: { ja: "信号機のある踏切では、対面の信号機が青色を表示していても、必ず踏切の直前で一時停止して安全を確かめなければならない。", en: "At a railroad crossing equipped with traffic lights, you must always stop just before the crossing even when the light is green.", vi: "Tại đường sắt có đèn tín hiệu, dù đèn đang màu xanh bạn vẫn bắt buộc phải dừng hẳn trước đường sắt." }, answer: false, explanation: { ja: "正解はバツです。踏切は原則一時停止ですが、「信号機のある踏切で青信号に従って進行するとき」は、安全を確かめて一時停止せずに通過できます。", en: "False. When a traffic light at a crossing is green, you may proceed without stopping after checking safety.", vi: "Sai. Tại đường sắt có đèn tín hiệu, khi đèn xanh được phép đi qua mà không cần dừng hẳn sau khi kiểm tra an toàn." } },
+      { id: "r14", category: "regular", badge: "普通・踏切故障", text: { ja: "踏切内で車が故障して動けなくなったときは、まず非常信号用具（発炎筒など）や非常ボタンを押して列車に危険を知らせ、その後に車を踏切の外へ移動させる。", en: "If your car breaks down inside a railroad crossing, first alert approaching trains using emergency flares or the crossing emergency button, then move the car out.", vi: "Nếu xe hỏng không di chuyển được trong đường sắt, trước tiên phải báo hiệu nguy hiểm cho tàu hỏa bằng pháo sáng hoặc nút khẩn cấp, sau đó mới đẩy xe ra ngoài." }, answer: true, explanation: { ja: "正解はマルです。最優先は「列車に危険を知らせること（非常ボタン・発炎筒など）」、次に「車を踏切外へ移動させること」です。順序のひっかけに注意しましょう。", en: "True. Alerting the train comes first, followed by moving the vehicle clear of the tracks.", vi: "Đúng. Ưu tiên hàng đầu là báo hiệu cho tàu hỏa, sau đó mới đưa xe ra khỏi đường sắt." } },
+      { id: "r15", category: "regular", badge: "普通・高速故障", text: { ja: "高速道路の本線車道や路側帯で故障などのためやむを得ず駐停車するときは、昼間であっても停止表示器材（三角表示板など）を車両の後方に置かなければならない。", en: "When forced to stop on an expressway due to breakdown, you must place a warning triangle behind your vehicle even during daytime.", vi: "Khi buộc phải dừng xe trên đường cao tốc do hỏng hóc, ngay cả ban ngày cũng phải đặt biển báo hiệu dừng xe (tam giác phản quang) phía sau xe." }, answer: true, explanation: { ja: "正解はマルです。高速道路で故障等により駐停車する場合は、昼夜を問わず停止表示器材の設置義務があります（一般道では不要）。", en: "True. Placing a warning triangle on expressways is mandatory both day and night.", vi: "Đúng. Trên cao tốc bắt buộc phải đặt biển tam giác cảnh báo cả ban ngày lẫn ban đêm." } },
+      { id: "r16", category: "regular", badge: "普通・二重追越し", text: { ja: "前を走っている自動車が他の自動車を追い越そうとしているときは、さらにその車を追い越してはならない（二重追い越しの禁止）。", en: "When the car ahead of you is overtaking another car, you must not overtake that car (prohibition of double overtaking).", vi: "Khi ô tô phía trước đang vượt một ô tô khác, bạn không được phép vượt lên chiếc xe đó nữa (cấm vượt kép)." }, answer: true, explanation: { ja: "正解はマルです。前の車が「自動車」を追い越そうとしているときの二重追越しは禁止されています（※前の車が原付や自転車を追い越している場合は除く）。", en: "True. Double overtaking a car that is overtaking another motor vehicle is prohibited.", vi: "Đúng. Cấm vượt kép khi xe trước đang vượt một ô tô khác." } },
+      { id: "r17", category: "regular", badge: "普通・追越し追抜き", text: { ja: "上り坂の頂上付近やこう配の急な下り坂では、他の車を追い越すことだけでなく、進路を変えずに追い抜くことも法律で禁止されている。", en: "Near the crest of an uphill slope or on steep downhill slopes, not only overtaking (changing lanes) but also passing without changing lanes is prohibited.", vi: "Ở gần đỉnh dốc lên hoặc đường xuống dốc đứng, pháp luật cấm cả việc vượt xe (đổi làn) lẫn vượt qua không đổi làn." }, answer: false, explanation: { ja: "正解はバツです。法定の追越し禁止場所（頂上付近・急な下り坂など）で禁止されているのは「追越し」であり、進路を変えない「追抜き」自体は禁止されていません。", en: "False. Only overtaking (with lane change) is statutorily prohibited in those zones, not passing without changing lanes.", vi: "Sai. Luật chỉ cấm 'vượt xe có chuyển làn' tại các khu vực đó, không cấm việc đi qua không đổi làn." } },
+      { id: "r18", category: "regular", badge: "普通・追越し標識", text: { ja: "「追越し禁止」の標識がある場所であっても、道路の右側部分にはみ出さなければ前の自動車を追い越すことができる。", en: "Even where a 'No Overtaking' sign is posted, you may overtake a vehicle ahead as long as you do not cross into the opposite lane.", vi: "Ngay cả nơi có biển báo 'Cấm vượt', nếu không lấn sang phần đường bên phải (làn ngược chiều) thì vẫn được phép vượt ô tô phía trước." }, answer: false, explanation: { ja: "正解はバツです。「追越しのための右側部分はみ出し通行禁止」の標識ならはみ出さなければ追越し可能ですが、「追越し禁止（補助標識あり等）」の規制でははみ出さなくても追越し禁止です。", en: "False. A 'No Crossing Center Line for Overtaking' sign allows overtaking within your lane, whereas a strict 'No Overtaking' regulation prohibits all overtaking.", vi: "Sai. Biển 'Cấm vượt' (có biển phụ) cấm mọi hành vi vượt dù không lấn làn (khác với biển 'Cấm lấn làn để vượt')." } },
+      { id: "r19", category: "regular", badge: "普通・トンネル", text: { ja: "トンネル内は、車両通行帯があるかないかにかかわらず、すべて駐停車禁止場所である。", en: "Inside any tunnel, stopping and parking are strictly prohibited regardless of whether traffic lanes are marked.", vi: "Bên trong đường hầm, bất kể có vạch phân chia làn xe hay không, đều là nơi cấm dừng và cấm đỗ xe." }, answer: true, explanation: { ja: "正解はマルです。トンネル内は車両通行帯の有無にかかわらず「駐停車禁止」です（※「追越し禁止」は車両通行帯のないトンネルのみなので混同注意！）。", en: "True. Stopping/parking is banned in all tunnels (whereas overtaking is allowed only in tunnels with marked lanes).", vi: "Đúng. Trong hầm luôn cấm dừng đỗ bất kể có chia làn hay không (khác với quy định vượt xe chỉ cấm ở hầm không chia làn)." } },
+      { id: "r20", category: "regular", badge: "普通・駐車禁止", text: { ja: "道路工事の区域の端から5メートル以内の場所は、駐停車禁止場所であり、人の乗り降りのための停車もしてはならない。", en: "Within 5 meters of the edge of a road construction zone is a No-Stopping zone, so even dropping off passengers is prohibited.", vi: "Trong phạm vi 5m tính từ mép khu vực thi công đường là nơi cấm dừng đỗ hoàn toàn, không được dừng đón trả khách." }, answer: false, explanation: { ja: "正解はバツです。道路工事区域の端から5m以内、車庫・自動車用出入口から3m以内、消火栓から5m以内などは「駐車禁止」場所であり、短時間の停車は可能です。", en: "False. Within 5m of roadworks is a No-Parking zone, not a No-Stopping zone.", vi: "Sai. Phạm vi 5m quanh khu vực thi công là nơi 'Cấm đỗ xe', vẫn được phép dừng xe ngắn." } },
+      { id: "r21", category: "regular", badge: "普通・無余地駐車", text: { ja: "車を止めたとき、その車の右側の道路上に3.5メートル以上の余地がなくなる場所では、人の乗り降りのための停車であってもしてはならない。", en: "Where less than 3.5 meters of road clearance remains to the right of your vehicle, even stopping briefly for passenger pick-up is prohibited.", vi: "Tại nơi mà phía bên phải xe không còn khoảng trống tối thiểu 3,5m, ngay cả việc dừng xe để đón trả khách cũng bị cấm." }, answer: false, explanation: { ja: "正解はバツです。右側に3.5m以上の余地がなくなる場所は「無余地駐車」として「駐車」が禁止されていますが、人の乗り降りなどの「停車」は禁止されていません。", en: "False. Leaving less than 3.5m clearance prohibits parking, not brief stopping for loading/unloading.", vi: "Sai. Nơi không đủ khoảng trống 3,5m bị cấm 'đỗ xe', không cấm 'dừng xe' đón trả khách." } },
+      { id: "r22", category: "regular", badge: "普通・けん引", text: { ja: "車両総重量が750キログラムを超える故障車をロープやクレーンでけん引するときは、普通免許だけでは運転できず、けん引免許が必要である。", en: "To tow a broken-down vehicle with a gross weight over 750 kg using a rope or crane, a special Towing License is required in addition to a regular license.", vi: "Khi kéo một xe bị hỏng có tổng trọng lượng trên 750 kg bằng dây cáp hoặc cần cẩu, bằng thường không đủ mà phải có bằng lái xe kéo (Ken'in)." }, answer: false, explanation: { ja: "正解はバツです。車両総重量750kgを超える車をけん引するには原則「けん引免許」が必要ですが、「故障車をロープやクレーンでけん引するとき」は特例としてけん引免許は不要です。", en: "False. Towing a broken-down vehicle by rope or crane is an exception that does NOT require a Towing License even over 750 kg.", vi: "Sai. Kéo xe hỏng bằng dây cáp hoặc cần cẩu là trường hợp ngoại lệ, KHÔNG cần bằng Ken'in dù xe nặng trên 750 kg." } },
+      { id: "r23", category: "regular", badge: "普通・高速けん引", text: { ja: "故障車をロープなどでけん引している自動車は、最低速度の定めがある高速自動車国道を通行することはできない。", en: "A car towing a broken-down vehicle by rope cannot travel on national expressways that have a statutory minimum speed limit.", vi: "Ô tô đang kéo xe hỏng bằng dây cáp không được phép đi vào đường cao tốc quốc gia có quy định tốc độ tối thiểu." }, answer: true, explanation: { ja: "正解はマルです。故障車のロープけん引時の法定最高速度は30km/h（または40km/h）であり、最低速度50km/hの高速自動車国道は通行できません（※自動車専用道路は最低速度がないため通行可）。", en: "True. Rope-towing speed limits (30–40 km/h) are below the 50 km/h expressway minimum, so expressways are prohibited.", vi: "Đúng. Tốc độ tối đa khi kéo xe hỏng thấp hơn tốc độ tối thiểu 50 km/h trên cao tốc nên không được phép đi vào." } },
+      { id: "r24", category: "regular", badge: "普通・高速通行", text: { ja: "高速自動車国道の本線車道では、総排気量125cc以下の普通自動二輪車やミニカーは通行することができない。", en: "Motorcycles of 125cc or less and minicars are prohibited from traveling on the main lanes of national expressways.", vi: "Xe máy có dung tích xi-lanh từ 125cc trở xuống và xe ô tô mini (Minicar) không được phép đi trên đường cao tốc quốc gia." }, answer: true, explanation: { ja: "正解はマルです。高速道路（高速自動車国道・自動車専用道路）を通行できる二輪車は「125ccを超える（126cc以上）」ものに限られ、ミニカーや原付は通行できません。", en: "True. Only motorcycles over 125cc are permitted on expressways; 125cc or under and minicars are banned.", vi: "Đúng. Chỉ xe máy trên 125cc mới được vào cao tốc; xe từ 125cc trở xuống và Minicar bị cấm." } },
+      { id: "r25", category: "regular", badge: "普通・乗車定員", text: { ja: "12歳未満の子どもは3人で大人2人分として計算するため、乗車定員5人の普通乗用車には、大人2人と12歳未満の子ども4人の計6人まで乗ることができる。", en: "Since 3 children under 12 count as 2 adults, a 5-passenger car can carry 2 adults and 4 children under 12 (6 people total).", vi: "Vì 3 trẻ em dưới 12 tuổi tính bằng 2 người lớn, nên xe 5 chỗ có thể chở 2 người lớn và 4 trẻ em dưới 12 tuổi (tổng 6 người)." }, answer: true, explanation: { ja: "正解はマルです。大人2人＋（子ども4人×2/3＝2.66人）＝4.66人となり、定員5人以内に収まります（小数点以下切捨てではなく5人以下か判定）。", en: "True. 2 adults + (4 × 2/3 = 2.67) = 4.67, which is within the 5-person capacity.", vi: "Đúng. 2 người lớn + (4 × 2/3 = 2,67) = 4,67 ≤ 5 chỗ, nên hợp lệ." } },
+      { id: "r26", category: "regular", badge: "普通・チャイルド", text: { ja: "幼児用補助装置（チャイルドシート）の使用が法律で義務付けられているのは「6歳未満」の幼児であり、6歳以上であれば使用義務はない。", en: "Child safety seats are legally required for children under 6 years old; once a child is 6 or older, it is no longer legally mandatory.", vi: "Pháp luật quy định bắt buộc dùng ghế an toàn trẻ em cho trẻ 'dưới 6 tuổi'; từ 6 tuổi trở lên không còn bắt buộc theo luật." }, answer: true, explanation: { ja: "正解はマルです。道路交通法上の使用義務は「6歳未満」です（なお6歳以上でも体格が小さい場合はジュニアシートの使用が推奨されています）。", en: "True. The legal requirement applies up to age 6 (though booster seats are recommended for smaller older children).", vi: "Đúng. Nghĩa vụ theo luật áp dụng cho trẻ dưới 6 tuổi." } },
+      { id: "r27", category: "regular", badge: "普通・初心者", text: { ja: "普通自動車免許を取得してから1年未満の人は、普通乗用車を運転するときは初心運転者標識（初心者マーク）をつけなければならないが、軽自動車を運転するときはつけなくてよい。", en: "Drivers within 1 year of getting a regular car license must display the beginner mark on standard passenger cars, but not when driving a kei (light) car.", vi: "Người có bằng lái ô tô thường dưới 1 năm phải dán biển người mới lái (Shoshinsha) khi lái xe con, nhưng không cần dán khi lái xe Kei (xe nhẹ)." }, answer: false, explanation: { ja: "正解はバツです。軽自動車も道路交通法上の「普通自動車」に含まれるため、免許取得から1年未満は軽自動車でも初心者マークの掲示義務があります。", en: "False. Kei cars are legally classified as regular motor vehicles, so the beginner mark is mandatory on them as well.", vi: "Sai. Xe Kei vẫn được tính là ô tô thường theo luật giao thông nên vẫn bắt buộc phải dán biển người mới lái." } },
+      { id: "r28", category: "regular", badge: "普通・積載制限", text: { ja: "普通自動車に荷物を積むとき、積載物の長さは自動車の長さの1.2倍までであり、かつ車体の前後からそれぞれ自動車の長さの10分の1を超えてはみ出してはならない。", en: "Cargo loaded on a regular car must not exceed 1.2 times the vehicle's length, and must not protrude more than 1/10 of the vehicle's length from either the front or rear.", vi: "Khi chở hàng trên ô tô thường, chiều dài hàng hóa tối đa bằng 1,2 lần chiều dài xe và không được nhô ra quá 1/10 chiều dài xe ở cả phía trước và phía sau." }, answer: true, explanation: { ja: "正解はマルです。2022年5月の改正により、長さの上限は「車長の1.2倍」、前後のはみ出しは「それぞれ車長の1/10まで」と定められています。", en: "True. Following the 2022 revision, max cargo length is 1.2x vehicle length with up to 1/10 protrusion front or rear.", vi: "Đúng. Theo sửa đổi năm 2022, chiều dài tối đa là 1,2 lần chiều dài xe và phần nhô ra mỗi đầu không quá 1/10." } },
+      { id: "r29", category: "regular", badge: "普通・緊急自動車", text: { ja: "交差点やその付近で緊急自動車が近づいてきたときは、交差点を避け、道路の左側に寄って徐行しなければならない。", en: "When an emergency vehicle approaches near an intersection, you must avoid the intersection, pull to the left side of the road, and drive slowly.", vi: "Khi xe ưu tiên đến gần tại ngã tư hoặc khu vực lân cận, phải tránh ngã tư, tấp vào lề trái và đi chậm (không cần dừng)." }, answer: false, explanation: { ja: "正解はバツです。交差点やその付近では、交差点を避けて道路の左側に寄り「一時停止」しなければなりません（交差点以外の場所では左側に寄って進路を譲ります）。", en: "False. Near an intersection, you must pull to the left and make a COMPLETE STOP, not merely slow down.", vi: "Sai. Tại gần ngã tư phải tránh ngã tư, tấp vào lề trái và 'dừng hẳn lại' chứ không chỉ đi chậm." } },
+      { id: "r30", category: "regular", badge: "普通・灯火", text: { ja: "夜間に道路を走行するとき、他の車の直後を走行している場合や対向車と行き違う場合は、前照灯を下向きに切り替えるなど減光しなければならない。", en: "When driving at night directly behind another car or meeting an oncoming car, you must dim or switch your headlights to low beam.", vi: "Khi lái xe ban đêm ngay sau xe khác hoặc khi tránh xe ngược chiều, phải chuyển đèn pha sang đèn chiếu gần (đèn cốt) hoặc giảm độ sáng." }, answer: true, explanation: { ja: "正解はマルです。夜間は原則「上向き（ハイビーム）」で走行し、対向車や前走車がいるときだけ「下向き（ロービーム）」に切り替えます。", en: "True. High beams are standard at night, switching to low beams when following or meeting other vehicles.", vi: "Đúng. Ban đêm nguyên tắc bật đèn chiếu xa, chỉ chuyển sang đèn chiếu gần khi có xe phía trước hoặc xe ngược chiều." } },
       { id: "c1", category: "class2", badge: "二種・旅客安全", text: { ja: "バスやタクシーが坂道で停車し、運転者が車を離れるときは、輪止めなどの停車措置を講じた場合であっても、乗客を降ろさなければならない。", en: "When a bus or taxi stops on a slope and the driver leaves the vehicle, passengers must disembark even if wheel chocks are placed.", vi: "Khi xe buýt hoặc taxi dừng trên dốc và tài xế rời khỏi xe, hành khách vẫn phải xuống xe ngay cả khi đã chèn bánh." }, answer: true, explanation: { ja: "正解はマルです。第二種免許では旅客の安全確保が最優先であり、坂道で運転者が離れる際は輪止め等に加えて乗客全員を降ろさなければなりません。", en: "True. Passenger safety comes first; all passengers must exit if the driver leaves a vehicle stopped on a slope.", vi: "Đúng. An toàn hành khách là trên hết; khi tài xế rời xe trên dốc phải cho toàn bộ hành khách xuống xe." } },
       { id: "c2", category: "class2", badge: "二種・タクシー", text: { ja: "タクシーを運転中、車両通行帯が黄色の線で区画されていたが、道路の左端で客が手を上げていたので、安全を確かめて進路を変更して左端に寄った。", en: "While driving a taxi in a lane marked with a solid yellow line, you may change lanes to the left edge if a passenger hails you.", vi: "Khi lái taxi ở làn có vạch vàng liền, nếu thấy khách vẫy tay bên lề trái, có thể chuyển làn tấp vào đón khách." }, answer: false, explanation: { ja: "正解はバツです。黄色の実線で区画された車両通行帯では、乗客を乗せるためであっても進路変更は禁止されています。", en: "False. Changing lanes across a solid yellow line is prohibited, even to pick up a hailing passenger.", vi: "Sai. Cấm chuyển làn qua vạch vàng liền ngay cả khi có khách vẫy xe." } },
       { id: "c3", category: "class2", badge: "二種・駐停車", text: { ja: "交差点の端から5メートル以内の場所であっても、タクシーが乗客を降ろすためだけの短時間であれば停車してもよい。", en: "Even within 5 meters of the edge of an intersection, a taxi may stop briefly just to drop off a passenger.", vi: "Dù trong phạm vi 5m tính từ mép ngã tư, taxi vẫn có thể dừng ngắn để trả khách." }, answer: false, explanation: { ja: "正解はバツです。交差点とその端から5m以内は「駐停車禁止場所」です。タクシーの乗降であっても停車は禁止されています。", en: "False. Within 5m of an intersection is a strict No-Stopping zone, even for passenger drop-off.", vi: "Sai. Trong phạm vi 5m từ mép ngã tư là khu vực cấm dừng đỗ hoàn toàn, không được dừng trả khách." } },
@@ -842,8 +819,6 @@
       ttsRate: 1.25,
       isListening: false,
       handsFreeAuto: true,
-      quizMode: "drive",
-      thinkSec: 5,
       hazardScenarioIdx: 0,
       hazardPlaying: true,
       hazardTick: 0,
@@ -875,8 +850,6 @@
           challengeBank: state.challengeBank,
           ttsEnabled: state.ttsEnabled,
           ttsRate: state.ttsRate,
-          quizMode: state.quizMode,
-          thinkSec: state.thinkSec,
           hazardPassed: state.hazardPassed,
           students: state.students
         }));
@@ -1015,10 +988,6 @@
 
     // ==================== TAB NAVIGATION ====================
     function switchTab(tabName) {
-      if (tabName !== "quiz") {
-        if (typeof driveActive !== "undefined" && driveActive) stopDrive();
-        voiceSession = false;
-      }
       ["home", "quiz", "hazard", "analytics", "instructor"].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
       });
@@ -1077,9 +1046,7 @@
 
       if (autoSpeak) {
         speakText(qText, () => {
-          if (state.quizMode === "voice" && state.handsFreeAuto && !state.answeredCurrent && !state.isListening) {
-            voiceSession = true;
-            voiceRetry = 0;
+          if (state.handsFreeAuto && !state.answeredCurrent && !state.isListening) {
             startVoiceRecognition();
           }
         });
@@ -1112,7 +1079,7 @@
       updateGlobalUI();
 
       const fb = document.getElementById("q-feedback");
-      fb.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-rose-50", "border-rose-200", "bg-indigo-50", "border-indigo-200");
+      fb.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-rose-50", "border-rose-200");
       if (isCorrect) {
         fb.classList.add("bg-emerald-50", "border-emerald-200");
         document.getElementById("fb-icon").textContent = "⭕";
@@ -1198,12 +1165,7 @@
         state.currentCategory = cat;
         state.currentQuestionIdx = 0;
         syncCategoryPillsUI();
-        if (typeof driveActive !== "undefined" && driveActive) {
-          driveToken++;
-          drivePlayQuestion();
-        } else {
-          renderQuizQuestion(true);
-        }
+        renderQuizQuestion(true);
       });
     });
 
@@ -1253,64 +1215,38 @@
     // ==================== VOICE RECOGNITION (iOS SAFARI & MULTILINGUAL) ====================
     let recognition = null;
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    // v2: a voice "session" survives single recognition failures. no-speech /
-    // aborted / network errors retry automatically (max 3), then the answer is
-    // revealed without scoring, so the flow never stalls waiting for a tap.
-    let voiceSession = false;
-    let voiceRetry = 0;
-    let voiceRestartTimer = null;
 
-    function revealAnswerNoScore() {
-      if (state.answeredCurrent) return;
-      const list = getFilteredQuestions();
-      const q = list[state.currentQuestionIdx];
-      state.answeredCurrent = true;
-      const fb = document.getElementById("q-feedback");
-      fb.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-rose-50", "border-rose-200");
-      fb.classList.add("bg-indigo-50", "border-indigo-200");
-      document.getElementById("fb-icon").textContent = q.answer ? "⭕" : "❌";
-      document.getElementById("fb-title").textContent = `聞き取れなかったので答えを発表します：${q.answer ? "○ マル（正しい）" : "× バツ（誤り）"}`;
-      document.getElementById("fb-title").className = "font-extrabold text-base text-indigo-800";
-      const expText = q.explanation[state.lang] || q.explanation.ja;
-      document.getElementById("fb-explanation").textContent = expText;
-      document.getElementById("btn-ans-true").disabled = true;
-      document.getElementById("btn-ans-false").disabled = true;
-      speakText(`答えは、${q.answer ? "マル" : "バツ"}です。` + expText, () => {
-        if (state.quizMode === "voice" && state.handsFreeAuto) {
-          goNextQuestion(true);
-        }
-      });
-    }
-
-    // v2: strict matching. Commands are checked BEFORE answers, and answers
-    // only match short utterances with clear keywords. Loose single-character
-    // patterns (一, に, 1, 2 ...) were removed: they misfired on road noise,
-    // radio speech and phrases like 「もう一回」 (which contains 一).
     function matchVoiceIntent(text) {
-      const t = (text || "").trim().toLowerCase().replace(/[\s。、,.!！?？]/g, "");
-      if (!t) return null;
-      if (/ストップ|とめて|止めて|おわり|終わり|stop|dừng/.test(t)) return "stop";
-      if (/もう一回|もういっかい|くりかえし|繰り返し|リピート|repeat|lại/.test(t)) return "repeat";
-      if (/^(つぎ|次へ|すすむ|ネクスト|next|tiếp)/.test(t)) return "next";
-      if (/^(まえ|前へ|もどる|戻る|バック|prev|back|trước)/.test(t)) return "prev";
-      // Answers: only when the utterance is short (an actual answer, not chatter)
-      if (t.length <= 8) {
-        if (/^(まる|マル|○|◯|〇|はい|せいかい|正解|ただしい|正しい|オッケー|オーケー|ok|yes|true|đúng)/.test(t)) return "true";
-        if (/^(ばつ|バツ|×|✕|✖|いいえ|ちがう|違う|まちがい|間違い|だめ|ダメ|no|false|sai)/.test(t)) return "false";
+      const t = text.trim().toLowerCase();
+      // Match Japanese (kanji/kana/symbols), English, Vietnamese
+      if (/まる|丸|マル|○|◯|〇|はい|正|ただしい|正解|せいかい|オッケー|ok|1|いち|一|true|yes|correct|đúng/.test(t)) {
+        return "true";
+      }
+      if (/ばつ|バツ|罰|×|✕|✖|✕|いいえ|誤|あやまり|ちがう|違|まちがい|間違|ダメ|だめ|2|に|二|false|no|wrong|sai/.test(t)) {
+        return "false";
+      }
+      if (/つぎ|次|すすむ|進|ネクスト|next|tiếp/.test(t)) {
+        return "next";
+      }
+      if (/まえ|前|もどる|戻|バック|prev|back|trước/.test(t)) {
+        return "prev";
+      }
+      if (/もう一回|もういっかい|くりかえし|繰返|リピート|repeat|lại/.test(t)) {
+        return "repeat";
+      }
+      if (/ストップ|とめて|止めて|おわり|終わり|stop|dừng/.test(t)) {
+        return "stop";
       }
       return null;
     }
 
-    function startVoiceRecognition(fromRetry = false) {
+    function startVoiceRecognition() {
       if (!SpeechRec) {
         showToast("お使いのブラウザは音声入力に非対応です（下の○/×ボタンをご利用ください）");
         return;
       }
       if (state.isListening && recognition) {
-        if (!fromRetry) {
-          voiceSession = false;
-          try { recognition.stop(); } catch (e) {}
-        }
+        try { recognition.stop(); } catch (e) {}
         return;
       }
 
@@ -1362,7 +1298,6 @@
               document.getElementById("voice-transcript-box").textContent = `「${bestText}」`;
             }
 
-            if (matchedIntent) voiceRetry = 0;
             if (matchedIntent === "true") {
               handled = true;
               try { recognition.stop(); } catch (e) {}
@@ -1387,7 +1322,6 @@
               speakText(q.text[state.lang] || q.text.ja);
             } else if (matchedIntent === "stop") {
               handled = true;
-              voiceSession = false;
               state.handsFreeAuto = false;
               clearAutoTimers();
               if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
@@ -1402,12 +1336,8 @@
           recognition.onerror = (ev) => {
             const err = ev && ev.error ? ev.error : "";
             if (err === "not-allowed" || err === "service-not-allowed") {
-              voiceSession = false;
               showToast("マイクまたはiPhoneの「設定＞キーボード＞音声入力」をONにしてください。");
               document.getElementById("voice-transcript-box").textContent = "⚠️ 権限/音声入力を確認";
-            } else if (voiceSession && state.quizMode === "voice" && !state.answeredCurrent) {
-              // v2: no toast per failure; onend retries automatically.
-              document.getElementById("voice-transcript-box").textContent = "うまく聞き取れませんでした";
             } else if (err === "no-speech") {
               showToast("声が聴き取れませんでした。もう一度マイクを押して「マル」「バツ」と話してください。");
               document.getElementById("voice-transcript-box").textContent = "無音タイムアウト";
@@ -1422,22 +1352,6 @@
             micBtn.classList.add("bg-indigo-600");
             micBtn.classList.remove("bg-rose-600", "pulse-ring");
             document.getElementById("voice-status-title").textContent = "音声で回答する（「マル」または「バツ」）";
-            // v2: keep the session alive across single-shot recognition ends.
-            if (voiceSession && state.quizMode === "voice" && !state.answeredCurrent && !handled) {
-              if (voiceRetry < 3) {
-                voiceRetry++;
-                document.getElementById("voice-status-title").textContent = `もう一度どうぞ（自動リトライ ${voiceRetry}/3）「マル」「バツ」`;
-                if (voiceRestartTimer) clearTimeout(voiceRestartTimer);
-                voiceRestartTimer = setTimeout(() => {
-                  if (voiceSession && state.quizMode === "voice" && !state.answeredCurrent && !state.isListening) {
-                    startVoiceRecognition(true);
-                  }
-                }, 900);
-              } else {
-                voiceSession = false;
-                revealAnswerNoScore();
-              }
-            }
           };
 
           recognition.start();
@@ -1447,174 +1361,7 @@
       }, 150);
     }
 
-    document.getElementById("btn-voice-mic").addEventListener("click", () => {
-      if (!state.isListening) {
-        voiceSession = true;
-        voiceRetry = 0;
-      }
-      startVoiceRecognition();
-    });
-
-    // ==================== DRIVE (LISTEN-ONLY) MODE v2 ====================
-    // For driving: no voice input, no taps. Question -> think time -> answer
-    // and explanation, all spoken, advancing automatically. One big button
-    // starts/stops. A session token guards every async step so a stop press
-    // can never be overridden by a late TTS/timer callback.
-    let driveActive = false;
-    let driveToken = 0;
-    let driveTimer = null;
-    let driveListened = 0;
-    let wakeLock = null;
-
-    async function acquireWakeLock() {
-      try {
-        if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen");
-      } catch (e) {}
-    }
-    function releaseWakeLock() {
-      try { if (wakeLock) wakeLock.release(); } catch (e) {}
-      wakeLock = null;
-    }
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && driveActive) acquireWakeLock();
-    });
-
-    function setDrivePhase(phase, symbol, status) {
-      document.getElementById("drive-phase").textContent = phase;
-      document.getElementById("drive-big-symbol").textContent = symbol;
-      document.getElementById("drive-status").textContent = status;
-    }
-    function updateDriveButton() {
-      const btn = document.getElementById("btn-drive-toggle");
-      if (driveActive) {
-        btn.textContent = "⏹ ストップ";
-        btn.className = "w-full py-5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-2xl font-black shadow-md transition";
-      } else {
-        btn.textContent = "▶ スタート";
-        btn.className = "w-full py-5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-2xl font-black shadow-md transition";
-      }
-    }
-
-    function stopDrive() {
-      driveActive = false;
-      driveToken++;
-      if (driveTimer) { clearTimeout(driveTimer); driveTimer = null; }
-      clearAutoTimers();
-      if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
-      releaseWakeLock();
-      updateDriveButton();
-      setDrivePhase("聞き流しドライブ", "🚗", "止まっています。スタートを押すと、表示中のカテゴリーの最初から流れます。");
-    }
-
-    function startDrive() {
-      if (!state.ttsEnabled) {
-        state.ttsEnabled = true;
-        saveState();
-        updateGlobalUI();
-      }
-      driveActive = true;
-      driveToken++;
-      driveListened = 0;
-      state.currentQuestionIdx = 0;
-      document.getElementById("drive-count").textContent = "聞いた問題：0問";
-      acquireWakeLock();
-      updateDriveButton();
-      drivePlayQuestion();
-    }
-
-    function drivePlayQuestion() {
-      if (!driveActive) return;
-      const tok = driveToken;
-      renderQuizQuestion(false);
-      const list = getFilteredQuestions();
-      const q = list[state.currentQuestionIdx];
-      setDrivePhase(`第${state.currentQuestionIdx + 1}問 / 全${list.length}問`, "🎧", "問題を読み上げています…聞き終わったら、考える時間に入ります。");
-      speakText(`第${state.currentQuestionIdx + 1}問。` + (q.text[state.lang] || q.text.ja), () => {
-        if (!driveActive || tok !== driveToken) return;
-        setDrivePhase("考える時間です", "🤔", `頭の中でマルかバツか考えてください。あと${state.thinkSec}秒で答えを発表します。`);
-        driveTimer = setTimeout(() => {
-          if (!driveActive || tok !== driveToken) return;
-          driveReveal();
-        }, state.thinkSec * 1000);
-      });
-    }
-
-    function driveReveal() {
-      if (!driveActive) return;
-      const tok = driveToken;
-      const list = getFilteredQuestions();
-      const q = list[state.currentQuestionIdx];
-      driveListened++;
-      document.getElementById("drive-count").textContent = `聞いた問題：${driveListened}問`;
-      setDrivePhase("答え合わせ", q.answer ? "⭕" : "❌", `答えは ${q.answer ? "○ マル" : "× バツ"} です。解説を読み上げています…`);
-      const fb = document.getElementById("q-feedback");
-      fb.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-rose-50", "border-rose-200");
-      fb.classList.add("bg-indigo-50", "border-indigo-200");
-      document.getElementById("fb-icon").textContent = q.answer ? "⭕" : "❌";
-      document.getElementById("fb-title").textContent = `答え：${q.answer ? "○ マル（正しい）" : "× バツ（誤り）"}`;
-      document.getElementById("fb-title").className = "font-extrabold text-base text-indigo-800";
-      const expText = q.explanation[state.lang] || q.explanation.ja;
-      document.getElementById("fb-explanation").textContent = expText;
-      speakText(`答えは、${q.answer ? "マル" : "バツ"}です。` + expText, () => {
-        if (!driveActive || tok !== driveToken) return;
-        driveTimer = setTimeout(() => {
-          if (!driveActive || tok !== driveToken) return;
-          if (state.currentQuestionIdx + 1 < list.length) {
-            state.currentQuestionIdx++;
-            drivePlayQuestion();
-          } else {
-            driveFinish();
-          }
-        }, 1400);
-      });
-    }
-
-    function driveFinish() {
-      const total = driveListened;
-      driveActive = false;
-      driveToken++;
-      releaseWakeLock();
-      updateDriveButton();
-      setDrivePhase("お疲れさまでした", "🏁", `全${total}問を聞き終わりました。もう一度聞くときはスタートを押してください。`);
-      speakText(`これで全${total}問が終わりました。お疲れさまでした。`, null);
-    }
-
-    // ==================== QUIZ MODE SWITCHING v2 ====================
-    function applyQuizMode() {
-      const mode = state.quizMode;
-      document.querySelectorAll(".mode-btn").forEach(b => {
-        const active = b.dataset.mode === mode;
-        b.className = "mode-btn flex flex-col items-center gap-0.5 px-2 py-3 rounded-xl border-2 font-bold transition " +
-          (active ? "border-indigo-600 bg-indigo-600 text-white shadow-md" : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100");
-      });
-      document.getElementById("drive-panel").classList.toggle("hidden", mode !== "drive");
-      document.getElementById("voice-row").classList.toggle("hidden", mode !== "voice");
-      document.getElementById("answer-grid").classList.toggle("hidden", mode === "drive");
-      document.getElementById("btn-handsfree-toggle").style.display = mode === "voice" ? "" : "none";
-      if (mode !== "drive" && driveActive) stopDrive();
-      if (mode !== "voice") {
-        voiceSession = false;
-        if (voiceRestartTimer) { clearTimeout(voiceRestartTimer); voiceRestartTimer = null; }
-        if (state.isListening && recognition) { try { recognition.stop(); } catch (e) {} }
-      }
-    }
-
-    document.querySelectorAll(".mode-btn").forEach(b => {
-      b.addEventListener("click", () => {
-        state.quizMode = b.dataset.mode;
-        saveState();
-        applyQuizMode();
-        renderQuizQuestion(false);
-      });
-    });
-    document.getElementById("btn-drive-toggle").addEventListener("click", () => {
-      if (driveActive) stopDrive();
-      else startDrive();
-    });
-    document.getElementById("drive-think-sec").addEventListener("change", (e) => {
-      state.thinkSec = parseInt(e.target.value, 10) || 5;
-      saveState();
-    });
+    document.getElementById("btn-voice-mic").addEventListener("click", startVoiceRecognition);
 
     // ==================== HAZARD SIMULATOR (CANVAS) ====================
     const hCanvas = document.getElementById("hazard-canvas");
@@ -2064,8 +1811,6 @@
       if (typeof lucide !== "undefined") lucide.createIcons();
       applyLanguageUI();
       updateGlobalUI();
-      document.getElementById("drive-think-sec").value = String(state.thinkSec || 5);
-      applyQuizMode();
       renderQuizQuestion(false);
       drawHazardFrame();
       hazardLoop();
