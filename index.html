@@ -45,7 +45,7 @@
         </div>
         <div class="truncate">
           <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 truncate" data-i18n="appTitle">メンキョ・ボイスクエスト</h1>
-          <p class="text-[11px] text-slate-500 font-medium hidden sm:block" data-i18n="appSubtitle">普通・二種・原付 56問網羅｜2025-2026最新法改正・教習所連携</p>
+          <p class="text-[11px] text-slate-500 font-medium hidden sm:block" data-i18n="appSubtitle">普通・二種・原付 92問網羅｜2025-2026最新法改正・教習所連携</p>
         </div>
       </div>
 
@@ -83,7 +83,7 @@
         <i data-lucide="layout-dashboard" class="w-4 h-4"></i> <span data-i18n="tabHome">ホーム</span>
       </button>
       <button data-tab="quiz" class="nav-tab flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
-        <i data-lucide="mic" class="w-4 h-4"></i> <span data-i18n="tabQuiz">音声○×クイズ (56問)</span>
+        <i data-lucide="mic" class="w-4 h-4"></i> <span data-i18n="tabQuiz">音声○×クイズ (92問)</span>
       </button>
       <button data-tab="hazard" class="nav-tab flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
         <i data-lucide="alert-triangle" class="w-4 h-4"></i> <span data-i18n="tabHazard">危険予測シミュレーター</span>
@@ -619,10 +619,10 @@
     const UI_I18N = {
       ja: {
         appTitle: "メンキョ・ボイスクエスト",
-        appSubtitle: "普通・二種・原付 56問網羅｜2025-2026最新法改正・教習所連携",
+        appSubtitle: "普通・二種・原付 92問網羅｜2025-2026最新法改正・教習所連携",
         passRateLabel: "合格率",
         tabHome: "ホーム",
-        tabQuiz: "音声○×クイズ (56問)",
+        tabQuiz: "音声○×クイズ (92問)",
         tabHazard: "危険予測シミュレーター",
         tabAnalytics: "分析・2026法改正",
         tabInstructor: "指導員ダッシュボード",
@@ -758,6 +758,44 @@
       { id: "m8", category: "moped", badge: "原付・ヘルメット", text: { ja: "原動機付自転車を運転するときは、乗車用ヘルメットをかぶるだけでなく、あごひもを確実に締めなければならない。", en: "When riding a moped, you must not only wear a helmet but also securely fasten the chin strap.", vi: "Khi lái xe gắn máy, không chỉ đội mũ bảo hiểm mà còn phải cài chặt quai mũ." }, answer: true, explanation: { ja: "正解はマルです。あごひもを締めていないとヘルメット着用義務違反（または安全運転義務違反）となり、事故時に脱げて非常に危険です。", en: "True. Fastening the chin strap is mandatory for proper helmet use.", vi: "Đúng. Bắt buộc phải cài quai mũ bảo hiểm chắc chắn." } },
       { id: "m9", category: "moped", badge: "原付・二段階右折合図", text: { ja: "原動機付自転車で二段階右折をするときは、交差点に入る30メートル手前から右折の合図を出して直進し、向こう側の角で向きを変えてからは合図を消す。", en: "When making a two-stage right turn on a moped, signal a right turn 30m before the intersection while going straight, then turn off the signal after turning at the far corner.", vi: "Khi rẽ phải 2 bước bằng xe gắn máy, bật xi-nhan phải trước ngã tư 30m khi đi thẳng qua, sau khi quay đầu ở góc bên kia thì tắt xi-nhan." }, answer: true, explanation: { ja: "正解はマルです。直進中も「右折の合図」を出し続け、向こう側で方向を変えた後に合図を消します。", en: "True. Keep the right turn signal on while crossing straight to the far corner, then cancel it after pivoting.", vi: "Đúng. Bật xi-nhan phải khi đi thẳng sang góc đối diện, sau khi xoay xe thì tắt xi-nhan." } },
       { id: "m10", category: "moped", badge: "原付・歩道横断", text: { ja: "原動機付自転車で道路外のガソリンスタンドに入るため歩道を横切るときは、歩行者がいなくても一時停止しなければならない。", en: "When crossing a sidewalk on a moped to enter a gas station off the road, you must make a complete stop even if no pedestrians are present.", vi: "Khi lái xe gắn máy băng qua vỉa hè để vào trạm xăng, phải dừng hẳn lại ngay cả khi không có người đi bộ." }, answer: true, explanation: { ja: "正解はマルです。歩道や路側帯を横切る直前では、歩行者の有無にかかわらず必ず一時停止して安全確認をする義務があります。", en: "True. Always stop just before crossing a sidewalk regardless of whether pedestrians are visible.", vi: "Đúng. Bắt buộc phải dừng hẳn trước khi cắt ngang vỉa hè dù có người đi bộ hay không." } }
+      ,
+      { id: "y1", category: "regular", badge: "予想・信号", text: { ja: "黄色信号では原則停止し、停止位置に近く安全に止まれない場合に限り進行できる。", en: "At a yellow light, stop in principle; proceed only if you cannot stop safely.", vi: "Khi đèn vàng, về nguyên tắc phải dừng; chỉ được đi tiếp nếu không thể dừng an toàn." }, answer: true, explanation: { ja: "正解はマル。黄＝原則停止。赤と混同注意。", en: "True. Yellow means stop in principle.", vi: "Đúng. Đèn vàng về nguyên tắc phải dừng." } },
+      { id: "y2", category: "regular", badge: "予想・優先", text: { ja: "交差点で右折車と直進車が同時に来た場合、直進車が優先であり右折車は待たなければならない。", en: "At intersections, straight-moving vehicles have priority over right-turning vehicles.", vi: "Tại ngã tư, xe đi thẳng được ưu tiên hơn xe rẽ phải." }, answer: true, explanation: { ja: "正解はマル。直進＞右折は鉄則。", en: "True. Straight has priority.", vi: "Đúng. Xe đi thẳng được ưu tiên." } },
+      { id: "y3", category: "regular", badge: "予想・歩行者", text: { ja: "信号のない横断歩道に歩行者がいるときは、一時停止して道を譲らなければならない。徐行での通過は認められない。", en: "At an unsignalized crosswalk with pedestrians, you must stop and yield.", vi: "Tại vạch qua đường không có đèn mà có người đi bộ, phải dừng hẳn và nhường đường." }, answer: true, explanation: { ja: "正解はマル。歩行者優先、徐行は不可。", en: "True. Stop, not just slow down.", vi: "Đúng. Phải dừng hẳn." } },
+      { id: "y4", category: "regular", badge: "予想・速度", text: { ja: "標識のない一般道路での普通自動車の最高速度は時速60kmである。", en: "Without signs, the max speed for regular cars on ordinary roads is 60 km/h.", vi: "Nếu không có biển báo, tốc độ tối đa của ô tô thường trên đường thường là 60 km/h." }, answer: true, explanation: { ja: "正解はマル。生活道路（中央線なし）は2026年9月以降30km/hに注意。", en: "True. Note residential roads are 30 km/h from Sep 2026.", vi: "Đúng. Lưu ý đường dân sinh là 30 km/h từ 9/2026." } },
+      { id: "y5", category: "regular", badge: "予想・追越し", text: { ja: "横断歩道の手前30m以内では、他の車を追い越してはならない。", en: "No overtaking within 30m before a crosswalk.", vi: "Cấm vượt xe trong phạm vi 30m trước vạch qua đường." }, answer: true, explanation: { ja: "正解はマル。数字ひっかけの定番。", en: "True.", vi: "Đúng." } },
+      { id: "y6", category: "regular", badge: "予想・駐停車", text: { ja: "交差点とその端から5m以内は駐停車禁止であり、人の乗降のための短時間の停車もできない。", en: "Stopping and parking are prohibited within 5m of intersections.", vi: "Cấm dừng và đỗ trong phạm vi 5m quanh ngã tư." }, answer: true, explanation: { ja: "正解はマル。駐停車禁止vs駐車禁止の区別に注意。", en: "True.", vi: "Đúng." } },
+      { id: "y7", category: "regular", badge: "予想・踏切", text: { ja: "踏切では必ず一時停止し、窓を開けて左右を確認し、変速せず通過する。前方が詰まっているときは進入してはならない。", en: "Always stop at crossings, check both sides, cross without shifting; do not enter if blocked ahead.", vi: "Phải dừng hẳn trước đường sắt, kiểm tra hai bên, không chuyển số; không đi vào nếu phía trước ùn tắc." }, answer: true, explanation: { ja: "正解はマル。立往生が最悪。", en: "True.", vi: "Đúng." } },
+      { id: "y8", category: "regular", badge: "予想・合図", text: { ja: "進路変更の合図は3秒前に、右左折の合図は30m手前に出す。", en: "Signal 3 seconds before changing lanes, 30m before turning.", vi: "Chuyển làn bật xi-nhan trước 3 giây, rẽ trái/phải bật trước 30m." }, answer: true, explanation: { ja: "正解はマル。数字ペアで暗記。", en: "True.", vi: "Đúng." } },
+      { id: "y9", category: "regular", badge: "予想・高速", text: { ja: "高速道路の本線で普通自動車の最高速度は原則100km/h、最低速度は50km/hである。", en: "Expressway: max 100 km/h, min 50 km/h for regular cars.", vi: "Trên cao tốc: tối đa 100 km/h, tối thiểu 50 km/h." }, answer: true, explanation: { ja: "正解はマル。牽引時は別制限。", en: "True.", vi: "Đúng." } },
+      { id: "y10", category: "regular", badge: "予想・飲酒", text: { ja: "酒気を帯びて運転してはならず、酒類を提供した者や同乗者も処罰の対象になる。", en: "Drunk driving is prohibited; providers and passengers are also punished.", vi: "Cấm lái xe khi có hơi men; người cung cấp rượu và người cùng xe cũng bị phạt." }, answer: true, explanation: { ja: "正解はマル。厳罰化の目玉。", en: "True.", vi: "Đúng." } },
+      { id: "y11", category: "regular", badge: "予想・徐行", text: { ja: "徐行とは、すぐに停止できる速度で進むことであり、時速10km以下という定義はない。", en: "Joko means a speed allowing immediate stop.", vi: "Joko nghia la toc do co the dung ngay." }, answer: true, explanation: { ja: "正解はマル。定義ひっかけ。", en: "True.", vi: "Dung." } },
+      { id: "y12", category: "regular", badge: "予想・一時停止", text: { ja: "「一時停止」は徐行ではなく、完全に停止して安全確認することである。", en: "A complete stop means fully stopping, not just slowing.", vi: "Dừng hẳn nghĩa là phải dừng hoàn toàn, không chỉ đi chậm." }, answer: true, explanation: { ja: "正解はマル。最頻出ひっかけ。", en: "True.", vi: "Đúng." } },
+      { id: "y13", category: "regular", badge: "予想・シートベルト", text: { ja: "運転者と助手席・後部座席の同乗者はすべてシートベルトを締めなければならない。", en: "All occupants including rear seats must wear seatbelts.", vi: "Mọi người trên xe kể cả ghế sau đều phải thắt dây an toàn." }, answer: true, explanation: { ja: "正解はマル。全席義務。", en: "True.", vi: "Đúng." } },
+      { id: "y14", category: "regular", badge: "予想・携帯", text: { ja: "運転中の携帯電話の注視や保持しての通話は違反であり、赤信号停止中でも注視は禁止される場合がある。", en: "Using a phone while driving is a violation, including gazing at it at red lights.", vi: "Vừa lái xe vừa nhìn hoặc cầm điện thoại là vi phạm, kể cả khi dừng đèn đỏ." }, answer: true, explanation: { ja: "正解はマル。ながら運転厳禁。", en: "True.", vi: "Đúng." } },
+      { id: "y15", category: "regular", badge: "予想・緊急車", text: { ja: "交差点付近で緊急自動車が接近したときは、交差点を避けて左に寄せて一時停止し、道を譲る。", en: "Near intersections, avoid the intersection, pull left and stop for emergency vehicles.", vi: "Gần ngã tư, tránh ngã tư, tấp trái và dừng hẳn để nhường xe ưu tiên." }, answer: true, explanation: { ja: "正解はマル。徐行ではなく一時停止。", en: "True. Stop, not just slow.", vi: "Đúng. Phải dừng hẳn." } },
+      { id: "y16", category: "regular", badge: "予想・ライト", text: { ja: "夜間の前照灯は上向きが原則で、対向車や先行車がいるときは下向きに切り替える。", en: "High beams by default at night; low beams when meeting or following vehicles.", vi: "Ban đêm nguyên tắc bật đèn chiếu xa; chuyển đèn gần khi có xe ngược chiều hoặc xe phía trước." }, answer: true, explanation: { ja: "正解はマル。", en: "True.", vi: "Đúng." } },
+      { id: "y17", category: "regular", badge: "予想・車間", text: { ja: "雨天や夜間は制動距離が伸びるため、速度を落とし車間距離を十分にとる。", en: "In rain or at night, slow down and keep extra following distance.", vi: "Khi mưa hoặc ban đêm, giảm tốc độ và giữ khoảng cách an toàn lớn hơn." }, answer: true, explanation: { ja: "正解はマル。", en: "True.", vi: "Đúng." } },
+      { id: "y18", category: "regular", badge: "予想・カーブ", text: { ja: "カーブの手前で十分減速し、カーブ中は急ブレーキを避ける。", en: "Slow down before curves; avoid sudden braking in curves.", vi: "Giảm tốc đầy đủ trước khúc cua; tránh phanh gấp trong cua." }, answer: true, explanation: { ja: "正解はマル。", en: "True.", vi: "Đúng." } },
+      { id: "y19", category: "regular", badge: "予想・バス", text: { ja: "路線バスが停留所で発進の合図を出したときは、後方の車はその発進を妨げてはならない。", en: "Do not hinder a route bus pulling out from a stop.", vi: "Không được cản trở xe buýt rời bến." }, answer: true, explanation: { ja: "正解はマル。", en: "True.", vi: "Đúng." } },
+      { id: "y20", category: "regular", badge: "予想・踏切立往生", text: { ja: "踏切内で故障したら、まず非常ボタンや発炎筒で列車に知らせ、遮断機を持ち上げてでも脱出する。", en: "If stuck in a crossing, alert trains first, then escape even by lifting the barrier.", vi: "Nếu kẹt trong đường sắt, trước tiên báo cho tàu hỏa, sau đó thoát ra ngoài kể cả nâng rào chắn." }, answer: true, explanation: { ja: "正解はマル。人命優先。", en: "True.", vi: "Đúng." } },
+      { id: "y21", category: "regular", badge: "予想・高速合流", text: { ja: "高速道路の合流では加速車線で十分加速し、本線の流れに乗って合流する。", en: "Accelerate fully in the acceleration lane before merging.", vi: "Tăng tốc đầy đủ trên làn tăng tốc rồi mới nhập vào dòng xe chính." }, answer: true, explanation: { ja: "正解はマル。低速合流は危険。", en: "True.", vi: "Đúng." } },
+      { id: "y22", category: "regular", badge: "予想・故障表示", text: { ja: "高速道路で故障して駐停車するときは、昼間でも停止表示器材を後方に置かなければならない。", en: "On expressways, place a warning triangle even in daytime.", vi: "Trên cao tốc, phải đặt biển tam giác cảnh báo kể cả ban ngày." }, answer: true, explanation: { ja: "正解はマル。一般道では不要。", en: "True.", vi: "Đúng." } },
+      { id: "y23", category: "regular", badge: "予想・二重追越し", text: { ja: "前車が自動車を追い越そうとしているときは、二重追越しになるため追い越してはならない。", en: "Do not double-overtake a car that is overtaking.", vi: "Không được vượt kép khi xe trước đang vượt ô tô khác." }, answer: true, explanation: { ja: "正解はマル。", en: "True.", vi: "Đúng." } },
+      { id: "y24", category: "regular", badge: "予想・トンネル", text: { ja: "トンネル内は車両通行帯の有無にかかわらず駐停車禁止である。", en: "Stopping/parking is banned in all tunnels.", vi: "Trong hầm luôn cấm dừng và đỗ xe." }, answer: true, explanation: { ja: "正解はマル。追越しとは条件が違う。", en: "True.", vi: "Đúng." } },
+      { id: "y25", category: "regular", badge: "予想・点滅", text: { ja: "赤の点滅は一時停止、黄色の点滅は徐行して注意して進む。", en: "Flashing red: stop. Flashing yellow: proceed with caution.", vi: "Đèn đỏ nhấp nháy: dừng hẳn. Đèn vàng nhấp nháy: đi chậm và chú ý." }, answer: true, explanation: { ja: "正解はマル。ペア暗記。", en: "True.", vi: "Đúng." } },
+      { id: "y26", category: "law2026", badge: "2026・生活道路", text: { ja: "中央線のない生活道路では、標識がなくても2026年9月以降は30km/h以下で走行する。", en: "On roads without a center line, drive at 30 km/h or less from Sep 2026 even without signs.", vi: "Trên đường không có vạch giữa, từ 9/2026 phải đi 30 km/h trở xuống dù không có biển báo." }, answer: true, explanation: { ja: "正解はマル。60→30引下げ。", en: "True.", vi: "Đúng." } },
+      { id: "y27", category: "law2026", badge: "2026・自転車青切符", text: { ja: "自転車の青切符の対象は16歳以上であり、ながらスマホは反則金12000円である。", en: "Blue tickets apply to cyclists 16+; phone use while cycling is 12,000 yen.", vi: "Vé xanh áp dụng từ 16 tuổi; vừa đi xe đạp vừa dùng điện thoại phạt 12.000 yên." }, answer: true, explanation: { ja: "正解はマル。小学生は対象外。", en: "True.", vi: "Đúng." } },
+      { id: "y28", category: "regular", badge: "予想・原付30", text: { ja: "原付の法定最高速度は30km/hであり、40km/h標識の道路でも30km/hを超えてはならない。", en: "Mopeds are capped at 30 km/h even on 40 km/h roads.", vi: "Xe gắn máy chỉ được tối đa 30 km/h kể cả đường có biển 40 km/h." }, answer: true, explanation: { ja: "正解はマル。", en: "True.", vi: "Đúng." } },
+      { id: "y29", category: "regular", badge: "予想・原付二人", text: { ja: "原付は免許歴にかかわらず二人乗り禁止である。", en: "Two-up riding on mopeds is always prohibited.", vi: "Xe gắn máy tuyệt đối cấm chở 2 người." }, answer: true, explanation: { ja: "正解はマル。定員1名。", en: "True.", vi: "Đúng." } },
+      { id: "y30", category: "regular", badge: "予想・Uターン", text: { ja: "Uターン禁止の標識がなくても、見通しが悪く危険な場所ではUターンしてはならない。", en: "Even without a sign, do not U-turn where visibility is poor.", vi: "Dù không có biển cấm, không quay đầu nơi khuất tầm nhìn." }, answer: true, explanation: { ja: "正解はマル。安全最優先。", en: "True.", vi: "Đúng." } },
+      { id: "y31", category: "regular", badge: "予想・優先道路", text: { ja: "優先道路を通行中でも、見通しの悪い交差点では速度を落とし安全確認する。", en: "Even on priority roads, slow and check at blind intersections.", vi: "Ngay cả trên đường ưu tiên, tại ngã tư khuất vẫn phải giảm tốc và quan sát." }, answer: true, explanation: { ja: "正解はマル。徐行義務はないが注意は必要。", en: "True.", vi: "Đúng." } },
+      { id: "y32", category: "regular", badge: "予想・環状交差点", text: { ja: "環状交差点では、中を通行中の車が優先であり、入口側は徐行して譲る。", en: "In roundabouts, circulating vehicles have priority.", vi: "Tại vòng xuyến, xe đang đi bên trong được ưu tiên." }, answer: true, explanation: { ja: "正解はマル。", en: "True.", vi: "Đúng." } },
+      { id: "y33", category: "regular", badge: "予想・警察官", text: { ja: "警察官の手信号は信号機より優先される。", en: "Police signals override traffic lights.", vi: "Hiệu lệnh cảnh sát ưu tiên hơn đèn tín hiệu." }, answer: true, explanation: { ja: "正解はマル。現場指示が最優先。", en: "True.", vi: "Đúng." } },
+      { id: "y34", category: "regular", badge: "予想・チャイルド", text: { ja: "6歳未満はチャイルドシート必須であり、大人の抱っこは不可である。", en: "Under 6 must use a child seat; holding in arms is not allowed.", vi: "Trẻ dưới 6 tuổi bắt buộc dùng ghế an toàn; bế trên tay là không được." }, answer: true, explanation: { ja: "正解はマル。", en: "True.", vi: "Đúng." } },
+      { id: "y35", category: "regular", badge: "予想・救護", text: { ja: "事故を起こしたら、負傷者救護・警察報告・危険防止の3義務を行う。軽微でも届出は必要。", en: "After a crash: rescue, report to police, prevent further danger — even for minor contact.", vi: "Khi gây tai nạn: cứu người, báo cảnh sát, ngăn ngừa nguy hiểm — kể cả va chạm nhẹ." }, answer: true, explanation: { ja: "正解はマル。届出省略は不可。", en: "True.", vi: "Đúng." } },
+      { id: "y36", category: "regular", badge: "予想・ハイビーム", text: { ja: "夜間直線で対向車も先行車もいないときは、ハイビームで遠方を照らして走行する。", en: "With no oncoming or preceding vehicles at night, use high beams.", vi: "Ban đêm không có xe ngược chiều/phía trước thì bật đèn chiếu xa." }, answer: true, explanation: { ja: "正解はマル。", en: "True.", vi: "Đúng." } }
+
     ];
 
     // ==================== HAZARD SCENARIOS ====================
@@ -1216,29 +1254,29 @@
     let recognition = null;
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
+    // ===== iPhone改善: ゆれ吸収・誤爆防止つき判定 =====
+    function normVoice(s){
+      return (s||"").toLowerCase().replace(/[。、．.！？?「」『』（）()○◯〇☆★♪〜～ー―-]/g,"").replace(/\s+/g,"")
+        .replace(/[ァ-ン]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60));
+    }
     function matchVoiceIntent(text) {
-      const t = text.trim().toLowerCase();
-      // Match Japanese (kanji/kana/symbols), English, Vietnamese
-      if (/まる|丸|マル|○|◯|〇|はい|正|ただしい|正解|せいかい|オッケー|ok|1|いち|一|true|yes|correct|đúng/.test(t)) {
-        return "true";
-      }
-      if (/ばつ|バツ|罰|×|✕|✖|✕|いいえ|誤|あやまり|ちがう|違|まちがい|間違|ダメ|だめ|2|に|二|false|no|wrong|sai/.test(t)) {
-        return "false";
-      }
-      if (/つぎ|次|すすむ|進|ネクスト|next|tiếp/.test(t)) {
-        return "next";
-      }
-      if (/まえ|前|もどる|戻|バック|prev|back|trước/.test(t)) {
-        return "prev";
-      }
-      if (/もう一回|もういっかい|くりかえし|繰返|リピート|repeat|lại/.test(t)) {
-        return "repeat";
-      }
-      if (/ストップ|とめて|止めて|おわり|終わり|stop|dừng/.test(t)) {
-        return "stop";
-      }
+      const raw = (text||"").trim();
+      const t = normVoice(raw) + " / " + raw.trim().toLowerCase();
+      const has = (...ws)=>ws.some(w=>t.includes(w));
+      // ○: 「まる」単体より「正しい/合ってる」の方がiPhone認識率が高い。両対応。
+      if (has("正しい","ただしい","合ってる","あってる","あっている","正解","せいかい","はい","おっけー","ok","true","yes","correct","dung") || /まる|丸|マル/.test(raw) || raw.includes("○")) return "true";
+      // ×: 「に」「二」の単独マッチは誤爆するので削除。「ばつ/間違い/違う」で判定
+      if (has("間違い","まちがい","違う","ちがう","いいえ","だめ","ダメ","no","false","wrong","sai") || /ばつ|バツ|罰/.test(raw) || raw.includes("×") || raw.includes("✕")) return "false";
+      if (has("もう一回","もういっかい","くりかえし","リピート","repeat","よみあげ","読み上げ","さいせい","再生")) return "repeat";
+      if (has("答え","こたえ","解説","かいせつ","おしえて","教えて")) return "showAnswer";
+      if (has("ストップ","すとっぷ","止めて","とめて","終わり","おわり","stop","dung")) return "stop";
+      // 「まえ/前」より「戻る」が誤認が少ない。両対応だがnextよりprevを先に判定しないと「前へ」がnextに化けるのを防ぐ
+      if (has("戻る","もどる","back","prev","truoc")) return "prev";
+      if (/まえ|前/.test(raw)) return "prev";
+      if (has("次","つぎ","すすむ","進む","next","tiep")) return "next";
       return null;
     }
+    let voiceWantKeep = false, voiceRetry = 0;
 
     function startVoiceRecognition() {
       if (!SpeechRec) {
@@ -1266,11 +1304,11 @@
           let handled = false;
 
           recognition.onstart = () => {
-            state.isListening = true;
+            state.isListening = true; voiceWantKeep = true;
             const micBtn = document.getElementById("btn-voice-mic");
             micBtn.classList.remove("bg-indigo-600");
             micBtn.classList.add("bg-rose-600", "pulse-ring");
-            document.getElementById("voice-status-title").textContent = "聴き取り中…「マル」「バツ」と話してください";
+            document.getElementById("voice-status-title").textContent = "聴き取り中…「正しい」「間違い」で回答・「次」「戻る」で移動";
             document.getElementById("voice-transcript-box").textContent = "🎤 聴き取り中...";
           };
 
@@ -1314,6 +1352,15 @@
               handled = true;
               try { recognition.stop(); } catch (e) {}
               goPrevQuestion(true);
+            } else if (matchedIntent === "showAnswer") {
+              handled = true;
+              voiceWantKeep = false;
+              try { recognition.stop(); } catch (e) {}
+              const list2 = getFilteredQuestions();
+              const q2 = list2[state.currentQuestionIdx];
+              const exp2 = q2.explanation[state.lang] || q2.explanation.ja;
+              document.getElementById("voice-transcript-box").textContent = `「${bestText}」→解説`;
+              speakText(exp2, () => { if (state.handsFreeAuto && state.answeredCurrent) goNextQuestion(true); });
             } else if (matchedIntent === "repeat") {
               handled = true;
               try { recognition.stop(); } catch (e) {}
@@ -1322,6 +1369,7 @@
               speakText(q.text[state.lang] || q.text.ja);
             } else if (matchedIntent === "stop") {
               handled = true;
+              voiceWantKeep = false;
               state.handsFreeAuto = false;
               clearAutoTimers();
               if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
@@ -1329,12 +1377,16 @@
               document.getElementById("label-handsfree").textContent = "連続ドライブ: OFF";
               showToast("音声連続モードを一時停止しました");
             } else if (event.results[event.results.length - 1].isFinal && bestText) {
-              showToast(`「${bestText}」と認識しました。「マル」または「バツ」と話してください。`);
+              showToast(`「${bestText}」と認識しました。「正しい」または「間違い」と話してください。短い「まる・ばつ」が通じない時は言い換え推奨。`);
             }
           };
 
           recognition.onerror = (ev) => {
             const err = ev && ev.error ? ev.error : "";
+            if (err === "no-speech" && state.handsFreeAuto && !state.answeredCurrent) {
+              document.getElementById("voice-transcript-box").textContent = "🎤 もう一度どうぞ「正しい / 間違い」";
+              return; // onend側の自動再起動に任せる
+            }
             if (err === "not-allowed" || err === "service-not-allowed") {
               showToast("マイクまたはiPhoneの「設定＞キーボード＞音声入力」をONにしてください。");
               document.getElementById("voice-transcript-box").textContent = "⚠️ 権限/音声入力を確認";
@@ -1347,11 +1399,18 @@
           };
 
           recognition.onend = () => {
-            state.isListening = false;
+            // iPhoneは数秒で切れるのが仕様。handsFree中は自動で再起動して「ながら」を維持
+            if (voiceWantKeep && state.handsFreeAuto && !state.answeredCurrent) {
+              voiceRetry++;
+              document.getElementById("voice-transcript-box").textContent = "🎤 聞き直しています…「正しい」「間違い」「次」「戻る」でどうぞ ("+voiceRetry+")";
+              setTimeout(()=>{ try{ recognition.start(); }catch(e){} }, 350);
+              return;
+            }
+            state.isListening = false; voiceWantKeep=false;
             const micBtn = document.getElementById("btn-voice-mic");
             micBtn.classList.add("bg-indigo-600");
             micBtn.classList.remove("bg-rose-600", "pulse-ring");
-            document.getElementById("voice-status-title").textContent = "音声で回答する（「マル」または「バツ」）";
+            document.getElementById("voice-status-title").textContent = "音声で回答する（推奨:「正しい」「間違い」）";
           };
 
           recognition.start();
@@ -1825,5 +1884,5 @@
       } catch (e) {}
     });
   </script>
-</body>
+<script>window.__CF$cv$params={r:'a61673e34848ed81',t:'MTc5NTgzODI5MA==',u:'01a2204dac51719eabaf37577e935ac1',ut:'E3nuQxitJthcWdI1rUgb72l8gA6iqH6jiwf37CCZ8Ew-1795838291-1.2.1.1-qQ5_QQGXux528YOr_oNxBWslzk4vX4C68hlDPAl_oWFhtMuf_aRFr0hhxcIQleVywKJUVz0AcG358kiJCOBYsiOLsEa1hlHY1WgffYTlXoI',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a61673e34848ed81',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
 </html>
